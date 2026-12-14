@@ -23,7 +23,7 @@ export const services: Service[] = [
       'Campaign assets for launches, promos and events',
     ],
     tools: ['Figma', 'Adobe Photoshop', 'Canva'],
-    projects: ['kata-consulting', 'rion-events', 'trey-coffee-menu'],
+    projects: ['kata-consulting', 'rion-events', 'trey-coffee-menu', 'trey-social-media'],
   },
   {
     id: 'social',
@@ -48,7 +48,7 @@ export const services: Service[] = [
       'Responsive, accessible builds that are ready for search',
     ],
     tools: ['Figma', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase'],
-    projects: ['oasis-hookah-bar', 'sinag', 'ics-alumni', 'courtmate'],
+    projects: ['oasis-hookah-bar', 'sinag', 'ics-alumni', 'courtmate', 'seeklab-crm', 'church-insurance-website'],
   },
   {
     id: 'automation',
