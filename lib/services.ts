@@ -8,14 +8,17 @@ export interface Service {
   pitch: string;
   includes: string[];
   tools: string[];
-  /** Slugs of portfolio projects shown as proof. */
+  /** Slugs of portfolio projects shown as proof (the first four are shown). */
   projects?: string[];
+  /** Short label for the overview card. */
+  short: string;
 }
 
 export const services: Service[] = [
   {
     id: 'design',
     title: 'Brand & social design',
+    short: 'Carousels, statics, menus and campaign assets that stay on brand.',
     pitch: 'Social posts and print pieces that stop the scroll and stay on brand.',
     includes: [
       'Instagram carousels, stories and single-post statics',
@@ -23,11 +26,12 @@ export const services: Service[] = [
       'Campaign assets for launches, promos and events',
     ],
     tools: ['Figma', 'Adobe Photoshop', 'Canva'],
-    projects: ['kata-consulting', 'rion-events', 'trey-coffee-menu', 'trey-social-media'],
+    projects: ['trey-social-media', 'kata-consulting', 'rion-events', 'trey-coffee-menu'],
   },
   {
     id: 'social',
     title: 'Social media management',
+    short: 'Your accounts planned, posted, answered and reported on each month.',
     pitch: 'Your accounts, planned, posted and looked after, so you stay visible without the daily effort.',
     includes: [
       'Content plans and monthly calendars built around your goals',
@@ -36,23 +40,24 @@ export const services: Service[] = [
       'Monthly reports on reach and engagement, with what to try next',
     ],
     tools: ['Canva', 'Adobe Photoshop', 'Figma', 'CapCut', 'Meta Business Suite', 'ClickUp'],
-    projects: ['rion-events', 'kata-consulting'],
   },
   {
     id: 'websites',
     title: 'Websites & web apps',
+    short: 'Custom sites and full-stack apps, designed and built from scratch.',
     pitch: 'Fast, responsive sites and apps, designed in Figma and built in code.',
     includes: [
       'Landing pages and marketing websites',
       'Full-stack web apps with sign-in, dashboards and databases',
       'Responsive, accessible builds that are ready for search',
     ],
-    tools: ['Figma', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase'],
-    projects: ['client-websites', 'oasis-hookah-bar', 'sinag', 'ics-alumni', 'courtmate', 'seeklab-crm', 'church-insurance-website'],
+    tools: ['Figma', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Cloudflare'],
+    projects: ['client-websites', 'oasis-hookah-bar', 'sinag', 'courtmate', 'seeklab-crm', 'church-insurance-website', 'ics-alumni'],
   },
   {
     id: 'automation',
     title: 'Automation',
+    short: 'Lead capture, follow-ups and bookings that run on their own.',
     pitch: 'Let the repetitive work run itself, so nothing slips through.',
     includes: [
       'Form → database → inbox workflows',
@@ -60,11 +65,12 @@ export const services: Service[] = [
       'Scheduled jobs and connections between the tools you already use',
       'GoHighLevel (GHL): funnels and websites, CRM pipelines, and automated workflows for follow-ups and bookings',
     ],
-    tools: ['GoHighLevel', 'Node.js', 'Supabase', 'Resend', 'Google Calendar API', 'Vercel Cron', 'GitHub Actions'],
+    tools: ['GoHighLevel', 'Cloudflare Workers', 'Node.js', 'Supabase', 'Resend', 'Google Calendar API', 'GitHub Actions'],
   },
   {
     id: 'reels',
     title: 'Reels & short video',
+    short: 'Event edits and AI-assisted product reels with voice-over and captions.',
     pitch: 'Short, polished reels that show the real thing.',
     includes: [
       'Instagram and TikTok reels for brands',
@@ -73,23 +79,41 @@ export const services: Service[] = [
       'On-brand captions and text overlays',
     ],
     tools: ['CapCut', 'Kling', 'Nano Banana', 'ElevenLabs'],
-    projects: ['euro-link-industrial'],
   },
 ];
 
-/** Automation work, described rather than shown. */
+/** Automation work, described rather than shown. Client names are left out. */
 export const automations = [
+  {
+    title: 'Website leads straight into the CRM',
+    body: 'Every quote form on a client site sends the lead to GoHighLevel, creates the contact with its source and starts the follow-up workflow, tested end to end before launch.',
+    steps: ['Form', 'Webhook', 'Contact', 'Follow-up'],
+  },
+  {
+    title: 'A recruiting funnel without duplicates',
+    body: 'Approving a candidate moves the same card into the interview pipeline, books the interview and sends reminders, with a safeguard so a retry never creates a second card.',
+    steps: ['Apply', 'Review', 'Interview', 'Reminders'],
+  },
+  {
+    title: 'AI chat agents that book appointments',
+    body: 'Facebook and Instagram messages are answered right away: the agent asks the qualifying questions and books a consultation into the right calendar.',
+    steps: ['Message', 'Qualify', 'Book'],
+  },
   {
     title: 'This portfolio’s contact form',
     body: 'Every message is checked for spam, saved to a database and emailed to me, and a daily job keeps the database awake.',
     steps: ['Form', 'Validate', 'Database', 'Email'],
   },
-  {
-    title: 'KINTAB car wash bookings',
-    body: 'Booking confirmation emails, administrator notifications and Google Calendar reminders go out on their own.',
-    steps: ['Booking', 'Confirm', 'Notify', 'Remind'],
-  },
 ];
+
+/** What a month of social media management looks like. */
+export const socialFlow = [
+  ['Plan', 'A monthly calendar built around your goals and the dates that matter to you.'],
+  ['Create', 'Posts, stories and reels designed on brand, with the captions written for you.'],
+  ['Schedule', 'Everything queued in Meta Business Suite, so it goes out on time.'],
+  ['Engage', 'Comments and messages answered in your brand’s voice.'],
+  ['Report', 'A monthly look at reach and engagement, with what to try next.'],
+] as const;
 
 export const reels = [
   {

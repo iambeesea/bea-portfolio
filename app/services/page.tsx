@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ProofCard } from '@/components/services/ProofCard';
 import { getPortfolioContent } from '@/lib/content';
-import { automations, reels, services } from '@/lib/services';
+import { automations, reels, services, socialFlow } from '@/lib/services';
 import { site } from '@/lib/site';
 
 export const revalidate = 300;
@@ -61,15 +61,15 @@ export default async function ServicesPage() {
                 See my portfolio
               </Link>
             </div>
-            <dl className="m-0 mt-12 grid max-w-3xl grid-cols-1 gap-6 border-t border-line pt-8 sm:grid-cols-3">
+            <dl className="m-0 mt-12 grid max-w-3xl grid-cols-3 gap-4 border-t border-line pt-8 sm:gap-6">
               {[
                 ['4 years', 'of front-end experience'],
                 [`${projects.length} projects`, 'in my portfolio'],
                 ['Design + code', 'from one person'],
               ].map(([k, v]) => (
                 <div key={k}>
-                  <dt className="font-wide text-2xl font-semibold text-ink">{k}</dt>
-                  <dd className="m-0 mt-1 text-sm text-muted">{v}</dd>
+                  <dt className="font-wide text-lg leading-tight font-semibold text-ink sm:text-2xl">{k}</dt>
+                  <dd className="m-0 mt-1 text-xs text-muted sm:text-sm">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -88,13 +88,48 @@ export default async function ServicesPage() {
           </div>
         </section>
 
+        {/* Overview: what I do, with a jump to each service */}
+        <section aria-labelledby="overview-title" className="border-t border-line">
+          <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
+            <h2 id="overview-title" className="m-0 text-xs font-normal tracking-[0.3em] text-muted uppercase">
+              What I do
+            </h2>
+            <ul className="m-0 mt-6 grid list-none grid-cols-2 gap-3 p-0 lg:grid-cols-5">
+              {services.map((service, i) => (
+                <li key={service.id} className="last:col-span-2 lg:last:col-span-1">
+                  <a
+                    href={`#${service.id}`}
+                    className="group flex h-full flex-col rounded-2xl border border-line bg-panel p-4 no-underline sm:p-5 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    <span className="flex items-center justify-between font-wide text-sm text-accent">
+                      {String(i + 1).padStart(2, '0')}
+                      <span
+                        aria-hidden="true"
+                        className="text-muted transition-transform group-hover:translate-x-1 group-hover:text-accent"
+                      >
+                        →
+                      </span>
+                    </span>
+                    <span className="mt-3 font-wide text-[15px] leading-snug font-semibold text-ink sm:mt-4 sm:text-[17px]">
+                      {service.title}
+                    </span>
+                    <span className="mt-2 hidden text-sm leading-relaxed text-muted sm:block">{service.short}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* Services */}
         {services.map((service, i) => {
-          const proof = (service.projects ?? []).map((s) => bySlug.get(s)).filter((p) => p !== undefined);
+          const all = (service.projects ?? []).map((s) => bySlug.get(s)).filter((p) => p !== undefined);
+          const proof = all.slice(0, 4);
+          const more = all.length - proof.length;
           return (
-            <section key={service.id} id={service.id} aria-labelledby={`${service.id}-title`} className="border-t border-line">
-              <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-                <div>
+            <section key={service.id} id={service.id} aria-labelledby={`${service.id}-title`} className="scroll-mt-6 border-t border-line">
+              <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+                <div className="lg:sticky lg:top-10 lg:self-start">
                   <p className="m-0 font-wide text-sm text-accent">{String(i + 1).padStart(2, '0')}</p>
                   <h2
                     id={`${service.id}-title`}
@@ -122,27 +157,61 @@ export default async function ServicesPage() {
                   ) : null}
                 </div>
 
-                <div>
+                <div className="min-w-0">
                   {proof.length ? (
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      {proof.map((project) => (
-                        <ProofCard key={project.slug} project={project} />
+                    <>
+                      <div
+                        role="group"
+                        aria-label={`Examples of ${service.title}`}
+                        className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0"
+                      >
+                        {proof.map((project) => (
+                          <div key={project.slug} className="w-[80%] shrink-0 snap-start sm:w-auto">
+                            <ProofCard project={project} />
+                          </div>
+                        ))}
+                      </div>
+                      <Link
+                        href="/#work"
+                        className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm text-body no-underline hover:text-accent"
+                      >
+                        {more > 0 ? `See ${more} more in my portfolio` : 'See all my work'}
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </>
+                  ) : null}
+
+                  {service.id === 'social' ? (
+                    <ol aria-label="A month of social media management" className="m-0 list-none p-0">
+                      {socialFlow.map(([step, body], k) => (
+                        <li key={step} className="relative flex gap-5 pb-7 last:pb-0">
+                          {k < socialFlow.length - 1 ? (
+                            <span aria-hidden="true" className="absolute top-10 bottom-0 left-[19px] w-px bg-line" />
+                          ) : null}
+                          <span className="grid size-10 shrink-0 place-items-center rounded-full border border-line bg-panel font-wide text-sm text-accent">
+                            {k + 1}
+                          </span>
+                          <div className="pt-1.5">
+                            <h3 className="m-0 font-wide text-lg font-semibold text-ink">{step}</h3>
+                            <p className="m-0 mt-1 text-[15px] leading-relaxed text-body">{body}</p>
+                          </div>
+                        </li>
                       ))}
-                    </div>
+                    </ol>
                   ) : null}
 
                   {service.id === 'automation' ? (
-                    <div className="grid gap-4">
+                    <div className="grid gap-4 sm:grid-cols-2">
                       {automations.map((a) => (
-                        <article key={a.title} className="rounded-2xl border border-line bg-panel p-6">
-                          <h3 className="m-0 font-wide text-lg font-semibold">{a.title}</h3>
-                          <p className="m-0 mt-2 text-[15px] leading-relaxed text-body">{a.body}</p>
-                          <ol aria-label="How it flows" className="m-0 mt-5 flex list-none flex-wrap items-center gap-2 p-0">
+                        <article key={a.title} className="flex flex-col rounded-2xl border border-line bg-panel p-5">
+                          <h3 className="m-0 font-wide text-[17px] leading-snug font-semibold">{a.title}</h3>
+                          <p className="m-0 mt-2 text-sm leading-relaxed text-body">{a.body}</p>
+                          <ol aria-label="How it flows" className="m-0 mt-auto flex list-none flex-wrap items-center gap-1.5 p-0 pt-4">
                             {a.steps.map((step, k) => (
-                              <li key={step} className="flex items-center gap-2">
-                                <span className="rounded-lg border border-line bg-well px-3 py-1.5 text-[13px] text-ink">{step}</span>
+                              <li key={step} className="flex items-center gap-1.5">
+                                <span className="rounded-lg border border-line bg-well px-2.5 py-1 text-xs text-ink">{step}</span>
                                 {k < a.steps.length - 1 ? (
-                                  <span aria-hidden="true" className="text-accent">
+                                  <span aria-hidden="true" className="text-xs text-accent">
                                     →
                                   </span>
                                 ) : null}
@@ -155,34 +224,42 @@ export default async function ServicesPage() {
                   ) : null}
 
                   {service.id === 'reels' ? (
-                    <div
-                      role="group"
-                      aria-label="Reels, scroll sideways for more"
-                      className={`-mx-5 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto px-5 pb-3 sm:mx-0 sm:px-0 ${proof.length ? 'mt-4' : ''}`}
-                    >
-                      {reels.map((reel) => (
-                        <figure
-                          key={reel.src}
-                          className="m-0 w-[150px] shrink-0 snap-start overflow-hidden rounded-2xl border border-line bg-panel sm:w-[170px]"
-                        >
-                          <video
-                            className="block h-auto w-full bg-well"
-                            src={reel.src}
-                            poster={reel.poster}
-                            width={reel.width}
-                            height={reel.height}
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            controls
-                            preload="metadata"
-                            aria-label={reel.label}
-                          />
-                          <figcaption className="px-3 py-2.5 text-xs leading-snug text-muted">{reel.label}</figcaption>
-                        </figure>
-                      ))}
-                    </div>
+                    <>
+                      <div
+                        role="group"
+                        aria-label="Reels"
+                        className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0"
+                      >
+                        {reels.map((reel) => (
+                          <figure
+                            key={reel.src}
+                            className="m-0 w-[44%] shrink-0 snap-start overflow-hidden rounded-2xl border border-line bg-panel sm:w-auto"
+                          >
+                            <video
+                              className="block aspect-[9/16] h-auto w-full bg-well object-cover"
+                              src={reel.src}
+                              poster={reel.poster}
+                              width={reel.width}
+                              height={reel.height}
+                              autoPlay
+                              muted
+                              loop
+                              playsInline
+                              controls
+                              preload="metadata"
+                              aria-label={reel.label}
+                            />
+                            <figcaption className="px-3 py-2.5 text-xs leading-snug text-muted">{reel.label}</figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                      <Link
+                        href="/#work/euro-link-industrial"
+                        className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm text-body no-underline hover:text-accent"
+                      >
+                        See how the product reels were made <span aria-hidden="true">→</span>
+                      </Link>
+                    </>
                   ) : null}
                 </div>
               </div>
