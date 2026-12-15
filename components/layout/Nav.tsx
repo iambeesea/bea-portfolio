@@ -67,7 +67,7 @@ export function Nav({ v }: { v: ViewModel }) {
           onMouseLeave={v.logoOff}
           aria-label={'Beatrice Capule — back to top'}
           style={css(
-            `display:${v.logoDisplay ?? ''};justify-self:start;position:relative;z-index:1;display:flex;align-items:center;gap:1px;min-height:38px;padding:0 6px;border-radius:999px;color:var(--ink)`,
+            `justify-self:start;position:relative;z-index:1;display:${v.logoDisplay ?? ''};align-items:center;gap:1px;min-height:38px;padding:0 6px;border-radius:999px;color:var(--ink)`,
           )}
         >
           <span
@@ -192,7 +192,7 @@ export function Nav({ v }: { v: ViewModel }) {
             aria-label={v.soundAria}
             aria-pressed={v.soundPressed}
             style={css(
-              `position:relative;flex:none;display:grid;place-items:center;width:${v.togSize ?? ''};height:${v.togSize ?? ''};border-radius:50%;border:1px solid rgba(var(--ink-rgb),.18);background:rgba(var(--ink-rgb),.05);color:var(--ink);transition:background-color 220ms ease,border-color 220ms ease`,
+              `position:relative;flex:none;display:${v.soundDisplay ?? 'grid'};place-items:center;width:${v.togSize ?? ''};height:${v.togSize ?? ''};border-radius:50%;border:1px solid rgba(var(--ink-rgb),.18);background:rgba(var(--ink-rgb),.05);color:var(--ink);transition:background-color 220ms ease,border-color 220ms ease`,
             )}
           >
             <svg
@@ -255,7 +255,7 @@ export function Nav({ v }: { v: ViewModel }) {
               </g>
             </svg>
           </button>
-          {v.showCta ? (
+          {v.showTalk ? (
             <>
               <button
                 className="px-h3 px-f0"

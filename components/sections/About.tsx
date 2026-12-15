@@ -23,7 +23,7 @@ export function About({ v }: { v: ViewModel }) {
           padding: 'clamp(84px,12vh,112px) 5vw clamp(28px,5vh,56px)',
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'center',
+          justifyContent: 'safe center',
           gap: 'clamp(20px,3.4vh,40px)',
         }}
       >
@@ -241,8 +241,8 @@ export function About({ v }: { v: ViewModel }) {
                 style={{
                   position: 'relative',
                   display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'stretch',
+                  flexDirection: v.aboutCardDir ?? 'column',
+                  alignItems: v.aboutCardAlign ?? 'stretch',
                   padding: '8px 8px clamp(8px,1.6vh,12px)',
                   borderRadius: '18px',
                   background: 'var(--panel)',
@@ -384,7 +384,7 @@ export function About({ v }: { v: ViewModel }) {
                   style={{
                     position: 'relative',
                     zIndex: '1',
-                    height: 'clamp(200px, calc(80vh - 240px), 560px)',
+                    height: v.aboutPhotoH ?? 'clamp(200px, calc(80vh - 240px), 560px)',
                     aspectRatio: '337/367',
                     width: 'auto',
                     perspective: '1200px',
@@ -659,9 +659,9 @@ export function About({ v }: { v: ViewModel }) {
                 <div
                   style={{
                     position: 'relative',
-                    width: '0',
-                    minWidth: '100%',
-                    padding: 'clamp(10px,1.8vh,14px) 6px 2px',
+                    width: v.aboutCapW ?? '0',
+                    minWidth: v.aboutCapMin ?? '100%',
+                    padding: v.aboutCapPad ?? 'clamp(10px,1.8vh,14px) 6px 2px',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '4px',

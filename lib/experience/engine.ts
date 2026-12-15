@@ -2262,8 +2262,11 @@ export class PortfolioEngine extends EngineBase<EngineProps, ViewModel> {
     this._rs = () => {
       const sc = this.scrollRef.current;
       const w = (sc && sc.clientWidth) || window.innerWidth || 1200;
-      const n = w < 640;
-      if (n !== !!this.state.narrow) this.setState({ narrow: n });
+      const n = w < 640,
+        t = w < 375,
+        c = w < 820;
+      if (n !== !!this.state.narrow || t !== !!this.state.tiny || c !== !!this.state.compact)
+        this.setState({ narrow: n, tiny: t, compact: c });
     };
     this._rs();
     window.addEventListener('resize', this._rs);
@@ -3299,16 +3302,18 @@ export class PortfolioEngine extends EngineBase<EngineProps, ViewModel> {
       navGap: st.narrow ? '4px' : '10px',
       logoSize: st.narrow ? '17px' : '24px',
       logoDisplay: st.narrow ? 'none' : 'flex',
-      navPad: st.narrow ? '0 5px' : '0 clamp(10px,1.5vw,18px)',
+      navPad: st.narrow ? '0 clamp(3px,1.3vw,5px)' : st.compact ? '0 8px' : '0 clamp(10px,1.5vw,18px)',
       logoStarT: st.logoHover && !this.reduced ? 'rotate(90deg) scale(1.25)' : 'none',
       logoOn: () => this.setState({ logoHover: true, hover: true }),
       logoOff: () => this.setState({ logoHover: false, hover: false }),
       navCols: st.narrow ? 'minmax(0,1fr) auto' : '1fr auto 1fr',
-      navFont: st.narrow ? '12px' : '13px',
+      navFont: st.narrow ? 'clamp(11px,3.4vw,12px)' : '13px',
+      soundDisplay: st.tiny ? 'none' : 'grid',
       togSize: st.narrow ? '34px' : '38px',
       navBg: st.navSolid ? 'rgba(var(--deep-rgb),.9)' : 'rgba(var(--deep-rgb),.62)',
       navBorder: st.navSolid ? '.14' : '.08',
       showCta: !st.narrow,
+      showTalk: !st.compact,
       toggleTheme: () => this.toggleTheme(),
       themeLabel: st.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode',
       moonOp: st.theme === 'light' ? '0' : '1',
@@ -3481,6 +3486,12 @@ export class PortfolioEngine extends EngineBase<EngineProps, ViewModel> {
       enterUniverse: () => this.enterUniverse(),
       ...this.lifeVals(st),
       aboutCols: st.narrow ? 'minmax(0,1fr)' : 'minmax(0,1.35fr) minmax(0,1fr)',
+      aboutPhotoH: st.narrow ? 'clamp(110px, calc(100vh - 640px), 180px)' : 'clamp(200px, calc(80vh - 240px), 560px)',
+      aboutCardDir: st.narrow ? 'row' : 'column',
+      aboutCardAlign: st.narrow ? 'center' : 'stretch',
+      aboutCapW: st.narrow ? 'auto' : '0',
+      aboutCapMin: st.narrow ? '0' : '100%',
+      aboutCapPad: st.narrow ? '4px 10px 4px 14px' : 'clamp(10px,1.8vh,14px) 6px 2px',
       cardRef: this.cardRef,
       aboutTextRef: this.aboutTextRef,
       aboutGlowOn: () => this.aboutGlowOn(),
