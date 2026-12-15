@@ -48,7 +48,7 @@ export const services: Service[] = [
       'Responsive, accessible builds that are ready for search',
     ],
     tools: ['Figma', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase'],
-    projects: ['oasis-hookah-bar', 'sinag', 'ics-alumni', 'courtmate', 'seeklab-crm', 'church-insurance-website'],
+    projects: ['client-websites', 'oasis-hookah-bar', 'sinag', 'ics-alumni', 'courtmate', 'seeklab-crm', 'church-insurance-website'],
   },
   {
     id: 'automation',

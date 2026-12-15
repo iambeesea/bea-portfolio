@@ -630,7 +630,7 @@ export function TechConstellation({ v }: { v: ViewModel }) {
             {'Data'}
           </span>
           <span
-            data-tcat={'17,47,73,33'}
+            data-tcat={'17,44,73,33'}
             aria-hidden={'true'}
             style={{
               position: 'absolute',
@@ -647,7 +647,7 @@ export function TechConstellation({ v }: { v: ViewModel }) {
             {'Design & Experience'}
           </span>
           <span
-            data-tcat={'50,49,27,59'}
+            data-tcat={'50,46,27,59'}
             aria-hidden={'true'}
             style={{
               position: 'absolute',
@@ -664,7 +664,7 @@ export function TechConstellation({ v }: { v: ViewModel }) {
             {'Mobile'}
           </span>
           <span
-            data-tcat={'50,66,27,70.4'}
+            data-tcat={'50,59,27,70.4'}
             aria-hidden={'true'}
             style={{
               position: 'absolute',
@@ -681,7 +681,7 @@ export function TechConstellation({ v }: { v: ViewModel }) {
             {'Marketing & Testing'}
           </span>
           <span
-            data-tcat={'83,47,73,59'}
+            data-tcat={'83,44,73,59'}
             aria-hidden={'true'}
             style={{
               position: 'absolute',

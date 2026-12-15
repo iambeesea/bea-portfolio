@@ -87,7 +87,8 @@ export class PortfolioEngine extends EngineBase<EngineProps, ViewModel> {
     // About recedes a touch further as it is covered
     const ab = this.panels[this.panelIdx('About')];
     const inner = ab && ab.firstElementChild;
-    if (inner && !this.reduced) inner.style.filter = k > 0 && k < 1 ? 'saturate(' + (1 - 0.4 * e).toFixed(3) + ')' : '';
+    if (inner && !this.reduced)
+      inner.style.filter = k > 0 && k < 1 ? 'saturate(' + (1 - 0.4 * e).toFixed(3) + ') brightness(' + (1 - 0.45 * e).toFixed(3) + ')' : '';
   }
 
   // "Follow the starlight" after Get to know me. Scroll units from the Journey panel (3→4 = About opens).
@@ -1246,40 +1247,40 @@ export class PortfolioEngine extends EngineBase<EngineProps, ViewModel> {
   // TechConstellation — rows drift → converge on arcs → constellation → title
   TECH = {
     list: [
-      { name: 'React', row: 0, rx: 0, fx: 13.4, fy: 17, mfx: 27, mfy: 9, arc: 0.03 },
-      { name: 'Next.js', row: 1, rx: 0.37, fx: 20.6, fy: 22.6, mfx: 27, mfy: 13.2, arc: -0.045 },
-      { name: 'Tailwind CSS', row: 0, rx: 0.74, fx: 13.4, fy: 28.2, mfx: 27, mfy: 17.4, arc: 0.06 },
-      { name: 'Radix UI', row: 1, rx: 0.10999999999999988, fx: 20.6, fy: 33.8, mfx: 27, mfy: 21.6, arc: -0.03 },
-      { name: 'Zustand', row: 0, rx: 0.48, fx: 13.4, fy: 39.4, mfx: 27, mfy: 25.8, arc: 0.045 },
-      { name: 'Node.js', row: 1, rx: 0.8500000000000001, fx: 46.4, fy: 15, mfx: 73, mfy: 9, arc: 0.06 },
-      { name: 'Express', row: 0, rx: 0.21999999999999975, fx: 53.6, fy: 20.6, mfx: 73, mfy: 13.2, arc: -0.03 },
-      { name: 'FastAPI', row: 1, rx: 0.5899999999999999, fx: 46.4, fy: 26.2, mfx: 73, mfy: 17.4, arc: 0.045 },
-      { name: 'Hono', row: 0, rx: 0.96, fx: 53.6, fy: 31.8, mfx: 73, mfy: 21.6, arc: -0.06 },
-      { name: 'Cloudflare Workers', row: 1, rx: 0.33000000000000007, fx: 46.4, fy: 37.4, mfx: 73, mfy: 25.8, arc: 0.03 },
-      { name: 'MongoDB', row: 0, rx: 0.7000000000000002, fx: 79.4, fy: 17, mfx: 27, mfy: 36, arc: 0.045 },
-      { name: 'Supabase', row: 1, rx: 0.07000000000000028, fx: 86.6, fy: 22.6, mfx: 27, mfy: 40.2, arc: -0.06 },
-      { name: 'Firebase', row: 0, rx: 0.4399999999999995, fx: 79.4, fy: 28.2, mfx: 27, mfy: 44.4, arc: 0.03 },
-      { name: 'Cloudflare D1', row: 1, rx: 0.8099999999999996, fx: 86.6, fy: 33.8, mfx: 27, mfy: 48.6, arc: -0.045 },
-      { name: 'R2', row: 0, rx: 0.17999999999999972, fx: 79.4, fy: 39.4, mfx: 27, mfy: 52.8, arc: 0.06 },
-      { name: 'Canva', row: 1, rx: 0.5499999999999998, fx: 13.4, fy: 53, mfx: 73, mfy: 36, arc: 0.03 },
-      { name: 'Figma', row: 0, rx: 0.9199999999999999, fx: 20.6, fy: 58.6, mfx: 73, mfy: 40.2, arc: -0.045 },
-      { name: 'UI/UX Design', row: 1, rx: 0.29000000000000004, fx: 13.4, fy: 64.2, mfx: 73, mfy: 44.4, arc: 0.06 },
-      { name: 'Responsive Design', row: 0, rx: 0.6600000000000001, fx: 20.6, fy: 69.8, mfx: 73, mfy: 48.6, arc: -0.03 },
-      { name: 'Prototyping', row: 1, rx: 0.03000000000000025, fx: 13.4, fy: 75.4, mfx: 73, mfy: 52.8, arc: 0.045 },
-      { name: 'Expo', row: 0, rx: 0.40000000000000036, fx: 46.4, fy: 55, mfx: 27, mfy: 62, arc: 0.06 },
-      { name: 'React Native', row: 1, rx: 0.7699999999999996, fx: 53.6, fy: 60.6, mfx: 27, mfy: 66.2, arc: -0.03 },
-      { name: 'Vercel', row: 0, rx: 0.14000000000000057, fx: 79.4, fy: 53, mfx: 73, mfy: 62, arc: 0.045 },
-      { name: 'Render', row: 1, rx: 0.5099999999999998, fx: 86.6, fy: 58.6, mfx: 73, mfy: 66.2, arc: -0.06 },
-      { name: 'Cloudflare', row: 0, rx: 0.879999999999999, fx: 79.4, fy: 64.2, mfx: 73, mfy: 70.4, arc: 0.03 },
-      { name: 'GitHub', row: 1, rx: 0.25, fx: 86.6, fy: 69.8, mfx: 73, mfy: 74.6, arc: -0.045 },
-      { name: 'ClickUp', row: 0, rx: 0.62, fx: 79.4, fy: 75.4, mfx: 73, mfy: 78.8, arc: 0.06 },
-      { name: 'Meta Business Suite', row: 1, rx: 0.95, fx: 86.6, fy: 81, mfx: 73, mfy: 83, arc: -0.03 },
-      { name: 'TypeScript', row: 0, rx: 0.32, fx: 20.6, fy: 45, mfx: 27, mfy: 30, arc: 0.045 },
-      { name: 'PostgreSQL', row: 1, rx: 0.69, fx: 86.6, fy: 45, mfx: 27, mfy: 57, arc: -0.06 },
-      { name: 'Adobe Photoshop', row: 0, rx: 0.06, fx: 20.6, fy: 81, mfx: 73, mfy: 57, arc: 0.03 },
-      { name: 'GoHighLevel', row: 1, rx: 0.43, fx: 46.4, fy: 70, mfx: 27, mfy: 74.6, arc: -0.045 },
-      { name: 'Google Tag Manager', row: 0, rx: 0.8, fx: 53.6, fy: 75.6, mfx: 27, mfy: 78.8, arc: 0.06 },
-      { name: 'Vitest', row: 1, rx: 0.17, fx: 46.4, fy: 81.2, mfx: 27, mfy: 83, arc: -0.03 },
+      { name: 'React', row: 0, rx: 0, fx: 13.4, fy: 15.7, mfx: 27, mfy: 9, arc: 0.03 },
+      { name: 'Next.js', row: 1, rx: 0.37, fx: 20.6, fy: 20.5, mfx: 27, mfy: 13.2, arc: -0.045 },
+      { name: 'Tailwind CSS', row: 0, rx: 0.74, fx: 13.4, fy: 25.2, mfx: 27, mfy: 17.4, arc: 0.06 },
+      { name: 'Radix UI', row: 1, rx: 0.10999999999999988, fx: 20.6, fy: 30, mfx: 27, mfy: 21.6, arc: -0.03 },
+      { name: 'Zustand', row: 0, rx: 0.48, fx: 13.4, fy: 34.7, mfx: 27, mfy: 25.8, arc: 0.045 },
+      { name: 'Node.js', row: 1, rx: 0.8500000000000001, fx: 46.4, fy: 14, mfx: 73, mfy: 9, arc: 0.06 },
+      { name: 'Express', row: 0, rx: 0.21999999999999975, fx: 53.6, fy: 18.8, mfx: 73, mfy: 13.2, arc: -0.03 },
+      { name: 'FastAPI', row: 1, rx: 0.5899999999999999, fx: 46.4, fy: 23.5, mfx: 73, mfy: 17.4, arc: 0.045 },
+      { name: 'Hono', row: 0, rx: 0.96, fx: 53.6, fy: 28.3, mfx: 73, mfy: 21.6, arc: -0.06 },
+      { name: 'Cloudflare Workers', row: 1, rx: 0.33000000000000007, fx: 46.4, fy: 33, mfx: 73, mfy: 25.8, arc: 0.03 },
+      { name: 'MongoDB', row: 0, rx: 0.7000000000000002, fx: 79.4, fy: 15.7, mfx: 27, mfy: 36, arc: 0.045 },
+      { name: 'Supabase', row: 1, rx: 0.07000000000000028, fx: 86.6, fy: 20.5, mfx: 27, mfy: 40.2, arc: -0.06 },
+      { name: 'Firebase', row: 0, rx: 0.4399999999999995, fx: 79.4, fy: 25.2, mfx: 27, mfy: 44.4, arc: 0.03 },
+      { name: 'Cloudflare D1', row: 1, rx: 0.8099999999999996, fx: 86.6, fy: 30, mfx: 27, mfy: 48.6, arc: -0.045 },
+      { name: 'R2', row: 0, rx: 0.17999999999999972, fx: 79.4, fy: 34.7, mfx: 27, mfy: 52.8, arc: 0.06 },
+      { name: 'Canva', row: 1, rx: 0.5499999999999998, fx: 13.4, fy: 48, mfx: 73, mfy: 36, arc: 0.03 },
+      { name: 'Figma', row: 0, rx: 0.9199999999999999, fx: 20.6, fy: 52.7, mfx: 73, mfy: 40.2, arc: -0.045 },
+      { name: 'UI/UX Design', row: 1, rx: 0.29000000000000004, fx: 13.4, fy: 57.4, mfx: 73, mfy: 44.4, arc: 0.06 },
+      { name: 'Responsive Design', row: 0, rx: 0.6600000000000001, fx: 20.6, fy: 62.1, mfx: 73, mfy: 48.6, arc: -0.03 },
+      { name: 'Prototyping', row: 1, rx: 0.03000000000000025, fx: 13.4, fy: 66.8, mfx: 73, mfy: 52.8, arc: 0.045 },
+      { name: 'Expo', row: 0, rx: 0.40000000000000036, fx: 46.4, fy: 49.7, mfx: 27, mfy: 62, arc: 0.06 },
+      { name: 'React Native', row: 1, rx: 0.7699999999999996, fx: 53.6, fy: 54.4, mfx: 27, mfy: 66.2, arc: -0.03 },
+      { name: 'Vercel', row: 0, rx: 0.14000000000000057, fx: 79.4, fy: 48, mfx: 73, mfy: 62, arc: 0.045 },
+      { name: 'Render', row: 1, rx: 0.5099999999999998, fx: 86.6, fy: 52.7, mfx: 73, mfy: 66.2, arc: -0.06 },
+      { name: 'Cloudflare', row: 0, rx: 0.879999999999999, fx: 79.4, fy: 57.4, mfx: 73, mfy: 70.4, arc: 0.03 },
+      { name: 'GitHub', row: 1, rx: 0.25, fx: 86.6, fy: 62.1, mfx: 73, mfy: 74.6, arc: -0.045 },
+      { name: 'ClickUp', row: 0, rx: 0.62, fx: 79.4, fy: 66.8, mfx: 73, mfy: 78.8, arc: 0.06 },
+      { name: 'Meta Business Suite', row: 1, rx: 0.95, fx: 86.6, fy: 71.5, mfx: 73, mfy: 83, arc: -0.03 },
+      { name: 'TypeScript', row: 0, rx: 0.32, fx: 20.6, fy: 39.5, mfx: 27, mfy: 30, arc: 0.045 },
+      { name: 'PostgreSQL', row: 1, rx: 0.69, fx: 86.6, fy: 39.5, mfx: 27, mfy: 57, arc: -0.06 },
+      { name: 'Adobe Photoshop', row: 0, rx: 0.06, fx: 20.6, fy: 71.5, mfx: 73, mfy: 57, arc: 0.03 },
+      { name: 'GoHighLevel', row: 1, rx: 0.43, fx: 46.4, fy: 62.3, mfx: 27, mfy: 74.6, arc: -0.045 },
+      { name: 'Google Tag Manager', row: 0, rx: 0.8, fx: 53.6, fy: 67, mfx: 27, mfy: 78.8, arc: 0.06 },
+      { name: 'Vitest', row: 1, rx: 0.17, fx: 46.4, fy: 71.7, mfx: 27, mfy: 83, arc: -0.03 },
     ],
     links: [
       [0, 1],
@@ -1355,7 +1356,28 @@ export class PortfolioEngine extends EngineBase<EngineProps, ViewModel> {
       now = performance.now();
     const ease = (a) => (a < 0.5 ? 4 * a * a * a : 1 - Math.pow(-2 * a + 2, 3) / 2);
     const drift = ((now - C.t0) / 1000) * T.marqueeSpeed + local * W * 0.6;
-    const span = W * 1.3;
+    // Marquee rows: place each skill after the previous one by its measured width, so names never overlap
+    // however many skills there are. Rebuilt when the width changes (labels are measured once visible).
+    if (!C.lay || C.lay.W !== W || !C.lay.ok) {
+      const gap = 44,
+        off = [],
+        spans = [0, 0];
+      let ok = true;
+      [0, 1].forEach((row) => {
+        const idx = T.list.map((t, i) => i).filter((i) => T.list[i].row === row);
+        idx.sort((a, b) => T.list[a].rx - T.list[b].rx);
+        let cum = 0;
+        idx.forEach((i) => {
+          const el = C.nodes[i] && C.nodes[i].el;
+          const w = el ? el.offsetWidth : 0;
+          if (!w) ok = false;
+          off[i] = cum + (w || 120) / 2;
+          cum += (w || 120) + gap;
+        });
+        spans[row] = Math.max(cum, W * 1.3);
+      });
+      C.lay = { W, off, spans, ok };
+    }
     const pos = [];
     let settledAll = true;
     T.list.forEach((t, i) => {
@@ -1363,7 +1385,8 @@ export class PortfolioEngine extends EngineBase<EngineProps, ViewModel> {
       if (!n) return;
       const fx = ((narrow ? t.mfx : t.fx) / 100) * W,
         fy = ((narrow ? t.mfy : t.fy) / 100) * H;
-      let mx = t.rx * span + (t.row === 0 ? -drift : drift);
+      const span = C.lay.spans[t.row];
+      let mx = C.lay.off[i] + (t.row === 0 ? -drift : drift);
       mx = (((mx % span) + span) % span) - W * 0.15;
       const my = T.rowsY[t.row] * H;
       const e = this.reduced ? 1 : ease(clamp((local - T.convergeFrom - i * T.stagger) / T.convergeLen));
@@ -3444,7 +3467,8 @@ export class PortfolioEngine extends EngineBase<EngineProps, ViewModel> {
       caseShowFeatures: !!cp && cp.showFeatures !== false && !!(cp.features && cp.features.length),
       caseFeaturesNum: '03',
       caseStackNum: cp && cp.showFeatures !== false && cp.features && cp.features.length ? '04' : '03',
-      caseFeatures: cp && cp.features ? cp.features.map((text, i) => ({ text, image: (cp.featureImages && cp.featureImages[i]) || '' })) : [],
+      caseFeatures:
+        cp && cp.features ? cp.features.map((text, i) => ({ text, image: (cp.featureImages && cp.featureImages[i]) || '' })) : [],
       caseStack: (cp && cp.stack) || [],
       caseHasStack: !!(cp && cp.stack && cp.stack.length),
       // Design projects list tools rather than a tech stack.
