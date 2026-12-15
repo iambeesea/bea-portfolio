@@ -545,7 +545,7 @@ export const fallbackContent: PortfolioContent = {
       kind: 'work',
       role: 'Software Development Lead',
       company: 'Marketing & Growth Agency',
-      dates: '2026 – Present',
+      dates: '2026',
       place: 'Remote',
       summary:
         'Leading software development for a US marketing agency: building its internal operations platform, client websites, CRM automations and AI chat agents, and taking each from the first brief to production and ongoing improvement.',
