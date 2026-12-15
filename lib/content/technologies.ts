@@ -198,4 +198,40 @@ export const technologies: Technology[] = [
     icon: 'meta',
     brandColor: '#6FA8FF',
   },
+  {
+    name: 'TypeScript',
+    category: 'Frontend',
+    description: 'Language',
+    brandColor: '#6FA8FF',
+  },
+  {
+    name: 'PostgreSQL',
+    category: 'Data',
+    description: 'Database',
+    brandColor: '#7FB0E0',
+  },
+  {
+    name: 'Adobe Photoshop',
+    category: 'Design and Experience',
+    description: 'Image editing',
+    brandColor: '#6FC8F5',
+  },
+  {
+    name: 'GoHighLevel',
+    category: 'Marketing and Testing',
+    description: 'CRM and workflows',
+    brandColor: '#F5C04A',
+  },
+  {
+    name: 'Google Tag Manager',
+    category: 'Marketing and Testing',
+    description: 'Tracking',
+    brandColor: '#7FA8F5',
+  },
+  {
+    name: 'Vitest',
+    category: 'Marketing and Testing',
+    description: 'Unit tests',
+    brandColor: '#A8D86F',
+  },
 ];

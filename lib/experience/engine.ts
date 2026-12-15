@@ -1274,6 +1274,12 @@ export class PortfolioEngine extends EngineBase<EngineProps, ViewModel> {
       { name: 'GitHub', row: 1, rx: 0.25, fx: 86.6, fy: 69.8, mfx: 73, mfy: 74.6, arc: -0.045 },
       { name: 'ClickUp', row: 0, rx: 0.62, fx: 79.4, fy: 75.4, mfx: 73, mfy: 78.8, arc: 0.06 },
       { name: 'Meta Business Suite', row: 1, rx: 0.95, fx: 86.6, fy: 81, mfx: 73, mfy: 83, arc: -0.03 },
+      { name: 'TypeScript', row: 0, rx: 0.32, fx: 20.6, fy: 45, mfx: 27, mfy: 30, arc: 0.045 },
+      { name: 'PostgreSQL', row: 1, rx: 0.69, fx: 86.6, fy: 45, mfx: 27, mfy: 57, arc: -0.06 },
+      { name: 'Adobe Photoshop', row: 0, rx: 0.06, fx: 20.6, fy: 81, mfx: 73, mfy: 57, arc: 0.03 },
+      { name: 'GoHighLevel', row: 1, rx: 0.43, fx: 46.4, fy: 70, mfx: 27, mfy: 74.6, arc: -0.045 },
+      { name: 'Google Tag Manager', row: 0, rx: 0.8, fx: 53.6, fy: 75.6, mfx: 27, mfy: 78.8, arc: 0.06 },
+      { name: 'Vitest', row: 1, rx: 0.17, fx: 46.4, fy: 81.2, mfx: 27, mfy: 83, arc: -0.03 },
     ],
     links: [
       [0, 1],
@@ -1302,13 +1308,18 @@ export class PortfolioEngine extends EngineBase<EngineProps, ViewModel> {
       [11, 5],
       [25, 26],
       [26, 27],
+      [4, 28],
+      [14, 29],
+      [19, 30],
+      [31, 32],
+      [32, 33],
     ],
     rowsY: [0.34, 0.58], // marquee rows (fraction of height)
     marqueeSpeed: 70, // px/s, row 1 left, row 2 right
     rowsFrom: 0.3, // local scroll units
     convergeFrom: 0.52,
     convergeLen: 0.42,
-    stagger: 0.006, // 28 nodes: last one lands by ~1.1
+    stagger: 0.005, // 34 nodes: last one lands by ~1.1
     linesFrom: 1.0,
     linesLen: 0.2,
     lineOpacity: 0.3,

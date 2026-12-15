@@ -664,6 +664,23 @@ export function TechConstellation({ v }: { v: ViewModel }) {
             {'Mobile'}
           </span>
           <span
+            data-tcat={'50,66,27,70.4'}
+            aria-hidden={'true'}
+            style={{
+              position: 'absolute',
+              left: '0',
+              top: '0',
+              fontSize: '10px',
+              letterSpacing: '.16em',
+              textTransform: 'uppercase',
+              color: 'var(--accent)',
+              whiteSpace: 'nowrap',
+              opacity: '0',
+            }}
+          >
+            {'Marketing & Testing'}
+          </span>
+          <span
             data-tcat={'83,47,73,59'}
             aria-hidden={'true'}
             style={{
