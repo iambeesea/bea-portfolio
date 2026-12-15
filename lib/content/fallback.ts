@@ -306,36 +306,6 @@ export const fallbackContent: PortfolioContent = {
       thumbnailUrl: '/images/projects/food-info-demo.webp',
     },
     {
-      slug: 'oasis-hookah-bar',
-      name: 'Oasis Hookah Bar',
-      tag: 'Web design',
-      role: 'Web Designer & Developer',
-      year: '2026',
-      org: '',
-      tags: ['Web design', 'Web Designer & Developer'],
-      ar: '16 / 10',
-      description: 'A one-page website for Oasis Hookah Bar in Old Town Scottsdale.',
-      stack: ['Figma', 'Next.js'],
-      features: [
-        'An editorial introduction to the lounge, pairing a serif headline with layered nightlife photography.',
-        'A numbered flavor menu: house mixes, specialty flavors and fruit heads.',
-        'A photo gallery of the lounge, the bar and Buckboard Trail, with each photo viewable in full.',
-        'A visit section with the address, opening hours, phone number and a map.',
-      ],
-      showFeatures: true,
-      featureImages: [
-        '/images/projects/oasis-experience.webp',
-        '/images/projects/oasis-flavors.webp',
-        '/images/projects/oasis-gallery.webp',
-        '/images/projects/oasis-visit.webp',
-      ],
-      overview:
-        'Website design for Oasis Hookah Bar in Old Town Scottsdale’s entertainment district: a dark, editorial one-page site that takes visitors from the lounge experience to the flavor menu, a photo gallery, and a visit section with the address, hours, phone and a map. It is designed to work on phones as well as desktops.',
-      roleDetail: 'Designed the website in Figma and built it with Next.js.',
-      liveUrl: 'https://oasis-hookah-bar.pages.dev/',
-      thumbnailUrl: '/images/projects/oasis.webp',
-    },
-    {
       slug: 'mobile-detailing-website',
       name: 'Mobile Detailing Website',
       tag: 'Web design',
@@ -479,7 +449,7 @@ export const fallbackContent: PortfolioContent = {
       tags: ['Web design', 'Web Designer & Developer'],
       ar: '16 / 10',
       description:
-        'Twelve custom websites for local businesses, from roofing and insurance to coaching, events and retail, each designed from the client’s brand and built with Next.js on Cloudflare Pages.',
+        'Thirteen custom websites for local businesses, from roofing and insurance to hospitality, coaching, events and retail, each designed from the client’s brand and built with Next.js on Cloudflare Pages.',
       stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Cloudflare Pages', 'GoHighLevel', 'Claude Code'],
       features: [
         'Commercial roofing contractor, Texas: rebuilt the existing site in Next.js, with all 13 pages, 11 posts and 179 images imported and checked. PageSpeed scores of 88–95 on mobile and 99 on desktop.',
@@ -493,6 +463,7 @@ export const fallbackContent: PortfolioContent = {
         'Mobile car detailing, Arizona: packages with prices, add-ons such as paint protection film, tint and curb rash repair, and booking by form, call or text.',
         'Christian business community, Arizona: membership, a calendar of gatherings with RSVP and a member directory.',
         'Men’s outdoor retreat, Arizona: an event site for two nights on a 160-acre ranch, with the experience, gallery, journal and registration.',
+        'Hookah lounge, Scottsdale: designed in Figma and built in Next.js, a dark editorial site with a numbered flavor menu, a photo gallery and a visit section, plus ongoing updates such as promotion banners.',
         'Bead jewelry shop: a playful pink-and-yellow redesign with an animated melting title and a build-your-own stack collection.',
       ],
       showFeatures: true,
@@ -508,10 +479,11 @@ export const fallbackContent: PortfolioContent = {
         '/images/projects/client-site-auto-detailing.webp',
         '/images/projects/client-site-business-community.webp',
         '/images/projects/client-site-mens-retreat.webp',
+        '/images/projects/client-site-hookah-lounge.webp',
         '/images/projects/client-site-jewelry-shop.webp',
       ],
       overview:
-        'Websites I designed and built for a marketing agency’s clients: local service businesses, a coaching practice, a membership community, an event and an online shop. Each one is custom-designed from the client’s brand rather than a template, built in Next.js on Cloudflare Pages, and delivered with lead forms connected to the client’s CRM, SMS consent and lead attribution, spam protection and SEO basics such as metadata, schema and a sitemap. Business names are hidden to respect client confidentiality.',
+        'Websites I designed and built for a marketing agency’s clients: local service businesses, a hookah lounge, a coaching practice, a membership community, an event and an online shop. Each one is custom-designed from the client’s brand rather than a template, built in Next.js on Cloudflare Pages, and delivered with lead forms connected to the client’s CRM, SMS consent and lead attribution, spam protection and SEO basics such as metadata, schema and a sitemap. Business names are hidden to respect client confidentiality.',
       roleDetail:
         'Designed and built each site, from the layout and visual style to the forms, CRM connection, hosting and launch, working with Claude Code.',
       thumbnailUrl: '/images/projects/client-sites.webp',

@@ -80,7 +80,14 @@ export default async function ServicesPage() {
               <Image src="/images/projects/kata.webp" alt="" width={2400} height={1500} sizes="340px" className="block h-auto w-full" />
             </div>
             <div className="absolute top-[30%] right-0 w-[82%] rotate-3 overflow-hidden rounded-2xl border border-line shadow-2xl shadow-black/40">
-              <Image src="/images/projects/oasis.webp" alt="" width={2400} height={1500} sizes="360px" className="block h-auto w-full" />
+              <Image
+                src="/images/projects/client-sites.webp"
+                alt=""
+                width={2400}
+                height={1500}
+                sizes="360px"
+                className="block h-auto w-full"
+              />
             </div>
             <div className="absolute bottom-0 left-[12%] w-[38%] -rotate-3 overflow-hidden rounded-2xl border border-line shadow-2xl shadow-black/40">
               <Image src="/videos/rion-reel-entrance.webp" alt="" width={720} height={1280} sizes="170px" className="block h-auto w-full" />
