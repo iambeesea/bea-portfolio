@@ -591,7 +591,7 @@ export const fallbackContent: PortfolioContent = {
       kind: 'leadership',
       role: 'SK Chairperson',
       company: 'Sangguniang Kabataan, Barangay Bulihan',
-      dates: '2024',
+      dates: '2022 – Present',
       place: 'Barangay Bulihan',
       summary:
         'Leading youth-centered programs, community initiatives, and council operations while collaborating with local government offices, organizations, and community stakeholders. The role has strengthened my experience in leadership, project management, decision-making, public service, and developing initiatives designed around the actual needs of young people in the community.',
