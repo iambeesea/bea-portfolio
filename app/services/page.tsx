@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ProofCard } from '@/components/services/ProofCard';
 import { SiteFooter } from '@/components/site/SiteFooter';
+import { LazyVideo } from '@/components/site/LazyVideo';
 import { SiteNav } from '@/components/site/SiteNav';
 import { getPortfolioContent } from '@/lib/content';
 import { automations, reels, services, socialFlow } from '@/lib/services';
@@ -215,18 +216,13 @@ export default async function ServicesPage() {
                             key={reel.src}
                             className="m-0 w-[44%] shrink-0 snap-start overflow-hidden rounded-[var(--radius)] bg-panel sm:w-auto"
                           >
-                            <video
+                            <LazyVideo
                               className="block aspect-[9/16] h-auto w-full bg-well object-cover"
                               src={reel.src}
                               poster={reel.poster}
                               width={reel.width}
                               height={reel.height}
-                              autoPlay
-                              muted
-                              loop
-                              playsInline
                               controls
-                              preload="metadata"
                               aria-label={reel.label}
                             />
                             <figcaption className="px-3 py-2.5 text-xs leading-snug text-muted">{reel.label}</figcaption>

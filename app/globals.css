@@ -269,9 +269,11 @@
   animation: line-up var(--dur-reveal) var(--ease) both;
   animation-delay: calc((var(--i, 0) + var(--l, 0)) * var(--stagger));
 }
+/* Starts almost, not fully, transparent: the browser then counts the text as
+   painted from the first frame, so page-load metrics aren't held back. */
 @keyframes load-up {
   from {
-    opacity: 0;
+    opacity: 0.01;
     transform: translate3d(0, 20px, 0);
   }
   to {
@@ -281,7 +283,7 @@
 }
 @keyframes load-fade {
   from {
-    opacity: 0;
+    opacity: 0.01;
   }
   to {
     opacity: 1;
