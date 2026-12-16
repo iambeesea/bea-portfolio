@@ -5,7 +5,11 @@ import { Media } from '@/components/site/Media';
 import { MaskText } from '@/components/site/MaskText';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteNav } from '@/components/site/SiteNav';
+import { VideoGallery } from '@/components/video/VideoGallery';
+import { CategoryView } from '@/components/work/CategoryView';
+import { StatusPill } from '@/components/work/ProjectCard';
 import { getPortfolioContent } from '@/lib/content';
+import { categories, categoriesOf, categoryBySlug, statusOf, videoBriefs, videosFor } from '@/lib/work';
 import type { Project } from '@/types/content';
 
 export const revalidate = 300;
@@ -21,11 +25,22 @@ async function find(slug: string) {
 
 export async function generateStaticParams() {
   const { projects } = await getPortfolioContent();
-  return projects.map((p) => ({ slug: p.slug }));
+  return [...categories.map((c) => ({ slug: c.slug })), ...projects.map((p) => ({ slug: p.slug }))];
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
+  const category = categoryBySlug(slug);
+  if (category) {
+    const image = { url: `/og/${category.slug}.jpg`, width: 1200, height: 630, alt: category.seoTitle };
+    return {
+      title: category.seoTitle,
+      description: category.seoDescription,
+      alternates: { canonical: `/work/${category.slug}` },
+      openGraph: { title: category.seoTitle, description: category.seoDescription, url: `/work/${category.slug}`, images: [image] },
+      twitter: { card: 'summary_large_image', title: category.seoTitle, description: category.seoDescription, images: [image] },
+    };
+  }
   const found = await find(slug);
   if (!found) return {};
   const { project: p } = found;
@@ -44,22 +59,44 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 const STORY: { key: keyof Project; label: string }[] = [
   { key: 'overview', label: 'Overview' },
-  { key: 'problem', label: 'The problem' },
-  { key: 'roleDetail', label: 'My role' },
-  { key: 'solution', label: 'The solution' },
+  { key: 'problem', label: 'Business problem' },
+  { key: 'roleDetail', label: 'My responsibilities' },
+  { key: 'solution', label: 'Approach' },
   { key: 'process', label: 'Process' },
-  { key: 'learnings', label: 'What I learned' },
   { key: 'outcome', label: 'Outcome' },
+  { key: 'learnings', label: 'What I learned' },
 ];
 
-export default async function ProjectPage({ params }: Params) {
+export default async function WorkPage({ params }: Params) {
   const { slug } = await params;
+  const category = categoryBySlug(slug);
+  if (category) {
+    const { projects } = await getPortfolioContent();
+    return (
+      <>
+        <SiteNav dark={category.slug === 'ai-videos'} />
+        <main id="top" className="page-in">
+          <CategoryView category={category} projects={projects} />
+        </main>
+        <SiteFooter />
+      </>
+    );
+  }
+  return <ProjectPage slug={slug} />;
+}
+
+async function ProjectPage({ slug }: { slug: string }) {
   const found = await find(slug);
   if (!found) notFound();
   const { project: p, next, index, total } = found;
 
   const story = STORY.filter((s) => typeof p[s.key] === 'string' && (p[s.key] as string).trim());
+  const films = videosFor(p.slug);
+  const brief = videoBriefs[p.slug];
+  const isVideo = (src?: string) => !!src && /\.(mp4|webm|mov)$/i.test(src);
   const features = p.showFeatures !== false ? (p.features ?? []) : [];
+  const collections = categoriesOf(p.slug);
+  const status = statusOf(p.slug);
   const facts = [
     { label: 'Role', value: p.role },
     { label: 'Category', value: p.tag },
@@ -74,17 +111,20 @@ export default async function ProjectPage({ params }: Params) {
         {/* Header */}
         <header className="container-wide pt-[calc(var(--nav-h)+clamp(48px,8vw,112px))]">
           <Link
-            href="/#work"
+            href={collections[0] ? `/work/${collections[0].slug}` : '/work'}
             className="group inline-flex min-h-11 items-center gap-2 text-[15px] text-muted transition-colors hover:text-ink"
           >
             <span aria-hidden="true" className="arrow inline-block rotate-180">
               →
             </span>
-            All work
+            {collections[0] ? collections[0].label : 'All work'}
           </Link>
-          <p data-load="fade" className="m-0 mt-8 text-[15px] text-muted tabular-nums">
-            {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-          </p>
+          <div data-load="fade" className="mt-8 flex flex-wrap items-center gap-3">
+            <p className="m-0 text-[15px] text-muted tabular-nums">
+              {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+            </p>
+            <StatusPill status={status} />
+          </div>
           <MaskText as="h1" lines={[p.name]} className="m-0 mt-3 text-display text-ink" delay={1} load />
           <p data-load className="m-0 mt-8 max-w-[44ch] text-lede text-body" style={{ ['--i' as string]: 2 }}>
             {p.description}
@@ -126,9 +166,20 @@ export default async function ProjectPage({ params }: Params) {
           </div>
           {p.stack.length ? (
             <p data-reveal="fade" className="m-0 mt-6 text-[15px] text-muted">
-              <span className="font-semibold text-ink">Built with </span>
+              <span className="font-semibold text-ink">{films.some((f) => f.ai) ? 'Made with ' : 'Built with '}</span>
               {p.stack.join(', ')}
             </p>
+          ) : null}
+          {collections.length ? (
+            <ul data-reveal="fade" className="m-0 mt-5 flex list-none flex-wrap gap-2 p-0" aria-label="Collections">
+              {collections.map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/work/${c.slug}`} className="chip">
+                    {c.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           ) : null}
         </header>
 
@@ -160,6 +211,31 @@ export default async function ProjectPage({ params }: Params) {
           </section>
         ) : null}
 
+        {/* Videos */}
+        {films.length ? (
+          <section aria-labelledby="films-title" className="bg-black section-y text-white">
+            <div className="container-wide">
+              <p data-reveal="fade" className="text-eyebrow m-0 text-white/60">
+                {films.some((f) => f.ai) ? 'The films' : 'The reels'}
+              </p>
+              <MaskText id="films-title" lines={['Press play.']} className="m-0 mt-4 text-title" delay={1} />
+              <div className="mt-[clamp(40px,6vw,72px)]">
+                <VideoGallery videos={films} dark linkProjects={false} />
+              </div>
+              {brief ? (
+                <dl className="m-0 mt-[clamp(56px,8vw,104px)] grid gap-x-10 gap-y-8 border-t border-white/15 pt-10 sm:grid-cols-2 lg:grid-cols-3">
+                  {brief.map((b, i) => (
+                    <div key={b.label} data-reveal="fade" style={{ ['--i' as string]: i % 3 }}>
+                      <dt className="text-[13px] font-semibold text-white/55">{b.label}</dt>
+                      <dd className="m-0 mt-2 text-[17px] leading-relaxed text-white/90">{b.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : null}
+            </div>
+          </section>
+        ) : null}
+
         {/* Features */}
         {features.length ? (
           <section aria-labelledby="features-title" className="border-t border-line bg-bg section-y">
@@ -170,14 +246,15 @@ export default async function ProjectPage({ params }: Params) {
               <MaskText id="features-title" lines={['A closer look.']} className="m-0 mt-4 text-title" delay={1} />
               <div className="mt-[clamp(48px,7vw,96px)] grid gap-[clamp(64px,9vw,128px)]">
                 {features.map((text, i) => {
-                  const img = p.featureImages?.[i];
+                  const media = p.featureImages?.[i];
+                  const img = films.length && isVideo(media) ? undefined : media;
                   const flip = i % 2 === 1;
                   return (
                     <div key={i} className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
                       {img ? (
                         <div
                           data-reveal="image"
-                          className={`relative overflow-hidden rounded-[var(--radius-lg)] bg-panel md:col-span-7 ${/\.(mp4|webm)$/i.test(img) ? 'mx-auto aspect-[9/16] w-full max-w-[360px]' : 'aspect-[16/10]'} ${flip ? 'md:order-2' : ''}`}
+                          className={`relative overflow-hidden rounded-[var(--radius-lg)] bg-panel md:col-span-7 ${isVideo(img) ? 'mx-auto aspect-[9/16] w-full max-w-[360px]' : 'aspect-[16/10]'} ${flip ? 'md:order-2' : ''}`}
                         >
                           <Media src={img} alt={`${p.name}: ${text.split(':')[0]}`} sizes="(max-width: 768px) 94vw, 58vw" />
                         </div>

@@ -20,11 +20,12 @@ export default function OpenGraphImage() {
         color: '#1D1D1F',
       }}
     >
-      <div style={{ display: 'flex', fontSize: 26, color: '#6E6E73' }}>Software Developer & Digital Designer</div>
+      <div style={{ display: 'flex', fontSize: 26, color: '#6E6E73' }}>Beatrice Capule</div>
       <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <div style={{ display: 'flex', fontSize: 112, fontWeight: 700, lineHeight: 1, letterSpacing: -5 }}>Beatrice Capule.</div>
-        <div style={{ display: 'flex', marginTop: 18, fontSize: 56, fontWeight: 700, letterSpacing: -2, color: '#86868B' }}>
-          Building digital experiences with purpose.
+        <div style={{ display: 'flex', fontSize: 104, fontWeight: 700, lineHeight: 1.02, letterSpacing: -5 }}>Where technology</div>
+        <div style={{ display: 'flex', fontSize: 104, fontWeight: 700, lineHeight: 1.02, letterSpacing: -5 }}>meets creativity.</div>
+        <div style={{ display: 'flex', marginTop: 24, fontSize: 40, fontWeight: 700, letterSpacing: -1.5, color: '#86868B' }}>
+          Software Developer · AI Automation · Digital Creative
         </div>
       </div>
       <div style={{ display: 'flex', fontSize: 24, color: '#6E6E73' }}>Portfolio · Philippines</div>

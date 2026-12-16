@@ -15,6 +15,19 @@ export function JsonLd({ projects }: { projects: Project[] }) {
     sameAs: [site.linkedin, site.github],
     address: { '@type': 'PostalAddress', addressCountry: 'PH' },
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of the Philippines Los Baños' },
+    hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'BS Computer Science' },
+    knowsAbout: [
+      'Full-stack web development',
+      'Next.js',
+      'React',
+      'TypeScript',
+      'AI-assisted software development',
+      'Business process automation',
+      'CRM development',
+      'GoHighLevel',
+      'AI video production',
+      'UI/UX design',
+    ],
   };
 
   const data = {

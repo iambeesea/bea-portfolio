@@ -13,8 +13,14 @@ export function SiteFooter({ dark = false }: { dark?: boolean }) {
           <span>© {new Date().getFullYear()}</span>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Link href="/#work" className={`transition-colors ${link}`}>
+          <Link href="/work" className={`transition-colors ${link}`}>
             Work
+          </Link>
+          <Link href="/ai-studio" className={`transition-colors ${link}`}>
+            AI Studio
+          </Link>
+          <Link href="/work/ai-videos" className={`transition-colors ${link}`}>
+            AI Videos
           </Link>
           <Link href="/services" className={`transition-colors ${link}`}>
             Services

@@ -643,16 +643,5 @@ export const fallbackContent: PortfolioContent = {
       tags: [],
       media: [],
     },
-    {
-      kind: 'education',
-      role: 'Law',
-      company: 'Continuing education',
-      dates: 'Ongoing',
-      place: 'School · TODO',
-      summary: 'Currently studying law — in progress, not yet completed.',
-      bullets: [],
-      tags: [],
-      media: [],
-    },
   ],
 };

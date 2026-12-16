@@ -33,6 +33,18 @@ export function Contact({ sendMessage }: { sendMessage: (form: FormData) => Prom
           <p data-reveal className="m-0 mt-8 max-w-[38ch] text-lede text-white/70" style={{ ['--i' as string]: 3 }}>
             Have an idea, an opportunity or a project in mind? I’d love to hear about it.
           </p>
+          <ul
+            data-reveal="fade"
+            className="m-0 mt-6 flex list-none flex-wrap gap-2 p-0"
+            style={{ ['--i' as string]: 3 }}
+            aria-label="Reach out about"
+          >
+            {['Full-time and contract roles', 'Project collaborations', 'Freelance projects'].map((t) => (
+              <li key={t} className="rounded-full border border-white/18 px-3 py-1 text-[13px] text-white/75">
+                {t}
+              </li>
+            ))}
+          </ul>
 
           <div data-reveal className="mt-10 flex flex-wrap items-center gap-3" style={{ ['--i' as string]: 4 }}>
             <a href={`mailto:${site.email}`} className="btn btn-primary">

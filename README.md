@@ -24,14 +24,20 @@ Open http://localhost:3000. No environment variables are needed to run: without 
 
 ```
 app/                    Routes, metadata, sitemap, robots, manifest, error pages
-  page.tsx              Home: hero, work, about, experience, skills, contact
-  work/[slug]/page.tsx  One page per project
+  page.tsx              Home: hero, featured work, AI video, systems, client websites,
+                        AI Studio, design, expertise, about, experience, contact
+  work/page.tsx         All work, filterable by kind of role
+  work/[slug]/page.tsx  A collection (/work/websites, /applications, /automation,
+                        /ai-videos, /design) or one project's case study
+  ai-studio/page.tsx    AI Studio: AI video, AI imagery, AI development
   services/page.tsx     Services
   actions/contact.ts    Contact form server action (validation, rate limit, Supabase)
   globals.css           Design tokens, type scale, motion system
 components/
   home/                 The home page sections
   site/                 Navigation, footer, contact form, media, masked text, reveal observer
+  video/                Video cards and the full-screen player
+  work/                 Project cards, client-site grid, automation list, collection pages
   services/             Project card used on the Services page
   seo/                  Structured data
 lib/
@@ -40,6 +46,7 @@ lib/
   validation/           Contact form schema (shared by browser and server)
   site.ts               Name, email, links, SEO defaults
   services.ts           Services page content
+  work.ts               Collections, project statuses, videos, automation examples
 types/                  Content and database types
 supabase/               Database migration and seed data
 public/                 Photos, project images, reels and the résumé
@@ -50,23 +57,27 @@ public/                 Photos, project images, reels and the résumé
 1. Pages run on the server and load projects and experience from Supabase (`lib/content`).
 2. If Supabase is not configured, unreachable or empty, they use `lib/content/fallback.ts`, so the site never breaks because of the database.
 3. Pages are cached and refreshed every five minutes, so edits made in Supabase appear without a redeploy. A new project gets its page at `/work/<slug>` automatically.
-4. The only client components are the navigation, the contact form, copy-email, the old-link redirect (`/#work/<slug>` → `/work/<slug>`) and the reveal observer.
+4. The only client components are the navigation, the contact form, copy-email, the old-link redirect (`/#work/<slug>` → `/work/<slug>`), the reveal observer, the work filter and the video gallery.
+5. Collections and statuses live in `lib/work.ts`, keyed by project slug. A new project in Supabase shows under All work right away; add its slug to a collection there to list it under one.
 
 ### Where to change things
 
-| To change                                     | Edit                                                                     |
-| --------------------------------------------- | ------------------------------------------------------------------------ |
-| Projects, experience, leadership, education   | Supabase tables (or `lib/content/fallback.ts`)                           |
-| Skills                                        | `lib/content/technologies.ts` (grouping in `components/home/Skills.tsx`) |
-| Name, email, links, SEO title and description | `lib/site.ts`                                                            |
-| Colours, type scale, spacing, motion timings  | `app/globals.css` (tokens at the top)                                    |
-| A section's layout or copy                    | `components/home/`                                                       |
+| To change                                     | Edit                                                              |
+| --------------------------------------------- | ----------------------------------------------------------------- |
+| Projects, experience, leadership, education   | Supabase tables (or `lib/content/fallback.ts`)                    |
+| Skills and expertise                          | `lib/content/technologies.ts` and `components/home/Expertise.tsx` |
+| Collections, statuses, videos, featured work  | `lib/work.ts`                                                     |
+| Availability line in the hero                 | `availability` in `lib/site.ts` (empty shows none)                |
+| Share images for collections                  | `public/og/<collection>.jpg`                                      |
+| Name, email, links, SEO title and description | `lib/site.ts`                                                     |
+| Colours, type scale, spacing, motion timings  | `app/globals.css` (tokens at the top)                             |
+| A section's layout or copy                    | `components/home/`                                                |
 
 ### Design system and motion
 
 `app/globals.css` holds the tokens: colours (white, `#F5F5F7`, `#1D1D1F`, one blue accent), container widths, radii, and motion timings with one easing curve. Type uses Inter through `next/font`, with utilities such as `text-display`, `text-headline` and `text-title`.
 
-Motion is CSS-first. Elements marked `data-reveal` start hidden only when scripting runs, and `RevealObserver` adds `.is-in` as they enter the screen: `mask` raises headline lines from behind a clip, `image` opens a curtain over a picture, and `fade` fades in. Parallax and scale-in on the lead project use native scroll-driven animations where the browser supports them. Everything respects `prefers-reduced-motion`, and nothing takes over scrolling.
+Motion is CSS-first. Elements marked `data-reveal` start hidden only when scripting runs, and `RevealObserver` adds `.is-in` as they enter the screen: `mask` raises headline lines from behind a clip, `image` opens a curtain over a picture, and `fade` fades in. Parallax and scale-in on the lead project use native scroll-driven animations where the browser supports them. Video cards open from the centre with a clip-path reveal, the dark video stage opens up as it scrolls in, and filtering on `/work` uses the View Transitions API where available. Videos load only on hover, when the lead film is on screen, or when opened, and only one preview plays at a time. Everything respects `prefers-reduced-motion`, and nothing takes over scrolling.
 
 ## Supabase
 

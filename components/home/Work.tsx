@@ -1,19 +1,20 @@
 import Link from 'next/link';
 import { Media } from '@/components/site/Media';
 import { MaskText } from '@/components/site/MaskText';
+import { FEATURED, categoriesOf } from '@/lib/work';
 import type { Project } from '@/types/content';
 
 const num = (i: number) => String(i + 1).padStart(2, '0');
-const meta = (p: Project) => [p.tag, p.year].filter(Boolean).join(' · ');
+const meta = (p: Project) => [categoriesOf(p.slug)[0]?.label ?? p.tag, p.year].filter(Boolean).join(' · ');
 
 /**
- * Selected work, presented three ways so it reads like a sequence of launches
- * rather than a wall of cards: large showcases, a two-column set, and an index.
+ * Featured work: one lead project per discipline (systems, AI video, websites,
+ * CRM), presented as a sequence of launches rather than a wall of cards.
+ * Everything else is one click away on /work.
  */
 export function Work({ projects }: { projects: Project[] }) {
-  const featured = projects.slice(0, 3);
-  const grid = projects.slice(3, 9);
-  const index = projects.slice(9);
+  const featured = FEATURED.map((s) => projects.find((p) => p.slug === s)).filter((p): p is Project => Boolean(p));
+  const lead = featured.length ? featured : projects.slice(0, 4);
 
   return (
     <section id="work" aria-labelledby="work-title" className="section-y border-t border-line">
@@ -21,78 +22,33 @@ export function Work({ projects }: { projects: Project[] }) {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p data-reveal="fade" className="text-eyebrow m-0">
-              Selected work
+              Featured work
             </p>
-            <MaskText id="work-title" lines={['Things I’ve designed', 'and built.']} className="m-0 mt-4 text-headline" delay={1} />
+            <MaskText
+              id="work-title"
+              lines={['Systems, films and sites,', 'built end to end.']}
+              className="m-0 mt-4 text-headline"
+              delay={1}
+            />
           </div>
-          <p data-reveal="fade" className="m-0 max-w-[36ch] text-[15px] text-muted md:text-right" style={{ ['--i' as string]: 3 }}>
-            {projects.length} projects across platforms, client websites, apps and brand design.
-          </p>
+          <div data-reveal="fade" className="flex flex-col gap-3 md:items-end" style={{ ['--i' as string]: 3 }}>
+            <p className="m-0 max-w-[36ch] text-[15px] text-muted md:text-right">
+              {projects.length} projects across software, automation, AI video, websites and design.
+            </p>
+            <Link href="/work" className="group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-accent-ink">
+              See all work
+              <span aria-hidden="true" className="arrow">
+                →
+              </span>
+            </Link>
+          </div>
         </div>
 
-        {/* Showcases */}
         <div className="mt-[clamp(56px,8vw,112px)] grid gap-[clamp(72px,10vw,144px)]">
-          {featured.map((p, i) =>
+          {lead.map((p, i) =>
             i === 0 ? <Showcase key={p.slug} project={p} index={i} /> : <Feature key={p.slug} project={p} index={i} flip={i % 2 === 0} />,
           )}
         </div>
-
-        {/* Two-column set */}
-        {grid.length ? (
-          <div className="mt-[clamp(88px,12vw,168px)] grid gap-x-[clamp(24px,3vw,48px)] gap-y-[clamp(56px,7vw,96px)] md:grid-cols-2">
-            {grid.map((p, i) => (
-              <Link key={p.slug} href={`/work/${p.slug}`} className="group block" data-reveal style={{ ['--i' as string]: i % 2 }}>
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius)] bg-panel">
-                  {p.thumbnailUrl ? (
-                    <Media
-                      src={p.thumbnailUrl}
-                      alt=""
-                      sizes="(max-width: 768px) 92vw, 46vw"
-                      className="transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.03]"
-                    />
-                  ) : null}
-                </div>
-                <div className="mt-5 flex items-baseline justify-between gap-4">
-                  <h3 className="m-0 text-[21px] font-semibold tracking-[-0.02em] text-ink transition-colors duration-300 group-hover:text-accent-ink">
-                    {p.name}
-                  </h3>
-                  <span className="shrink-0 text-[13px] text-muted tabular-nums">{num(i + 3)}</span>
-                </div>
-                <p className="m-0 mt-1 text-[15px] text-muted">{meta(p)}</p>
-                <p className="m-0 mt-3 line-clamp-2 max-w-[52ch] text-[15px] leading-relaxed text-body">{p.description}</p>
-              </Link>
-            ))}
-          </div>
-        ) : null}
-
-        {/* Index of the rest */}
-        {index.length ? (
-          <div className="mt-[clamp(88px,12vw,168px)]">
-            <h3 data-reveal="fade" className="text-eyebrow m-0">
-              More projects
-            </h3>
-            <ul className="m-0 mt-6 list-none border-t border-line p-0">
-              {index.map((p, i) => (
-                <li key={p.slug} data-reveal="fade" style={{ ['--i' as string]: Math.min(i, 6) }}>
-                  <Link
-                    href={`/work/${p.slug}`}
-                    className="group grid grid-cols-[40px_minmax(0,1fr)_auto] items-baseline gap-4 border-b border-line py-5 transition-colors duration-300 hover:bg-panel/60 sm:grid-cols-[56px_minmax(0,1.3fr)_minmax(0,1fr)_72px_24px] sm:px-2"
-                  >
-                    <span className="text-[13px] text-muted tabular-nums">{num(i + 9)}</span>
-                    <span className="text-[19px] font-semibold tracking-[-0.02em] text-ink transition-colors duration-300 group-hover:text-accent-ink">
-                      {p.name}
-                    </span>
-                    <span className="hidden text-[15px] text-muted sm:block">{p.tag}</span>
-                    <span className="hidden text-[15px] text-muted tabular-nums sm:block">{p.year}</span>
-                    <span aria-hidden="true" className="arrow text-muted group-hover:text-accent-ink">
-                      →
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
       </div>
     </section>
   );

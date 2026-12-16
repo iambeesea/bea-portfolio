@@ -46,7 +46,7 @@ export function About({ work, leadership, education }: Props) {
             {lead ? (
               <p data-reveal className="m-0" style={{ ['--i' as string]: 2 }}>
                 Today I’m a {lead.role.toLowerCase()} at a {lead.company.toLowerCase()}, building its operations platform, client websites,
-                CRM automations and AI chat agents
+                CRM automations and AI chat agents with AI-assisted development
                 {design ? `, and I design brand and social content as a ${design.role.toLowerCase()} at ${design.company}` : ''}.
               </p>
             ) : null}
@@ -69,7 +69,7 @@ export function About({ work, leadership, education }: Props) {
               </Fact>
             ) : null}
             <Fact label="Practice" i={2}>
-              Software development, UI/UX and digital design
+              Software development, AI automation, AI video and digital design
             </Fact>
             <Fact label="Based in" i={3}>
               The Philippines, working with teams in the US and beyond

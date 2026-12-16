@@ -1,41 +1,51 @@
 import { MaskText } from '@/components/site/MaskText';
+import { site } from '@/lib/site';
 
 type Props = { currentRole?: { role: string; company: string } };
 
-/** Typography-first introduction: name, purpose, a short line about the work, two actions. */
+/** Typography-first introduction: who I am, the three disciplines, one line about the work, and two ways in. */
 export function Hero({ currentRole }: Props) {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative">
       <div className="container-wide pt-[calc(var(--nav-h)+clamp(72px,13vw,184px))] pb-[clamp(72px,10vw,140px)]">
         <p data-load="fade" className="m-0 text-[15px] font-medium tracking-[-0.01em] text-muted" style={{ ['--i' as string]: 1 }}>
-          Software Developer &amp; Digital Designer
+          Beatrice Capule
         </p>
 
-        <MaskText as="h1" id="hero-title" lines={['Beatrice Capule.']} className="m-0 mt-5 text-display text-ink" delay={1} load />
         <MaskText
-          as="p"
-          lines={['Building digital experiences', 'with purpose.']}
-          className="m-0 mt-3 text-[clamp(40px,6.4vw,92px)] leading-[1.02] font-semibold tracking-[-0.042em] text-[#86868b]"
-          delay={2}
+          as="h1"
+          id="hero-title"
+          lines={['Where technology', 'meets creativity.']}
+          className="m-0 mt-5 text-display text-ink"
+          delay={1}
           load
         />
+        <p
+          data-load="fade"
+          className="m-0 mt-6 text-[clamp(19px,2vw,26px)] leading-snug font-semibold tracking-[-0.02em] text-muted"
+          style={{ ['--i' as string]: 3 }}
+        >
+          Software Developer <span aria-hidden="true">·</span> AI Automation <span aria-hidden="true">·</span> Digital Creative
+        </p>
 
         <div className="mt-[clamp(48px,7vw,96px)] grid gap-10 lg:grid-cols-12 lg:items-end">
           <p data-load className="m-0 max-w-[34ch] text-lede text-body lg:col-span-6" style={{ ['--i' as string]: 4 }}>
-            I bridge design and technology, from internal platforms and client websites to brand and social design, so what I make is
-            thoughtful to use and solid underneath.
+            I design, develop and automate digital experiences, from business systems and client websites to AI-made product films.
           </p>
 
           <div className="flex flex-col gap-8 lg:col-span-6 lg:items-end">
             <div data-load className="flex flex-wrap gap-3" style={{ ['--i' as string]: 5 }}>
               <a href="#work" className="btn btn-primary group">
-                View selected work
+                Explore my work
                 <span aria-hidden="true" className="arrow">
                   →
                 </span>
               </a>
-              <a href="#contact" className="btn btn-ghost">
-                Get in touch
+              <a href="#ai-video" className="btn btn-ghost group">
+                Watch AI videos
+                <span aria-hidden="true" className="arrow">
+                  →
+                </span>
               </a>
             </div>
             <dl
@@ -58,7 +68,7 @@ export function Hero({ currentRole }: Props) {
                 <dd className="m-0">
                   <span className="text-ink">Based in the Philippines</span>
                   <br />
-                  Open to new projects
+                  {site.availability || 'Working with teams in the US'}
                 </dd>
               </div>
             </dl>

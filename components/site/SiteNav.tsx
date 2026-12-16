@@ -5,26 +5,33 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { site } from '@/lib/site';
 
+/**
+ * Each link goes to a page or a home-page section. On the home page, the link
+ * is marked while any of its sections is in view; elsewhere, while on its page.
+ */
 const LINKS = [
-  { id: 'top', label: 'Home' },
-  { id: 'work', label: 'Work' },
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'top', label: 'Home', href: '/', sections: ['top'] },
+  { id: 'work', label: 'Work', href: '/work', sections: ['work', 'systems', 'websites', 'design'] },
+  { id: 'studio', label: 'AI Studio', href: '/ai-studio', sections: ['ai-video', 'ai-studio'] },
+  { id: 'expertise', label: 'Expertise', href: '/#expertise', sections: ['expertise'] },
+  { id: 'about', label: 'About', href: '/#about', sections: ['about', 'experience'] },
+  { id: 'contact', label: 'Contact', href: '/#contact', sections: ['contact'] },
 ] as const;
 
-type SectionId = (typeof LINKS)[number]['id'];
+type LinkId = (typeof LINKS)[number]['id'];
+const SECTION_IDS = LINKS.flatMap((l) => l.sections as readonly string[]);
+const linkForSection = (section: string): LinkId => LINKS.find((l) => (l.sections as readonly string[]).includes(section))?.id ?? 'top';
 
 /**
  * Sticky top navigation. Transparent at the top of the page, then a soft white
  * blur with a hairline once the page scrolls. On the home page it tracks which
  * section is in view; elsewhere the links lead back to the home page sections.
  */
-export function SiteNav() {
+export function SiteNav({ dark = false }: { dark?: boolean }) {
   const pathname = usePathname();
   const onHome = pathname === '/';
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState<SectionId>('top');
+  const [active, setActive] = useState<LinkId>('top');
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
@@ -38,10 +45,10 @@ export function SiteNav() {
   // Active section: whichever section crosses the middle band of the viewport.
   useEffect(() => {
     if (!onHome) return;
-    const sections = LINKS.map((l) => document.getElementById(l.id)).filter((el): el is HTMLElement => !!el);
+    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id as SectionId);
+        for (const entry of entries) if (entry.isIntersecting) setActive(linkForSection(entry.target.id));
       },
       { rootMargin: '-45% 0px -50% 0px' },
     );
@@ -66,19 +73,28 @@ export function SiteNav() {
     };
   }, [open]);
 
-  const href = (id: SectionId) => (onHome ? `#${id}` : id === 'top' ? '/' : `/#${id}`);
+  const href = (l: (typeof LINKS)[number]) =>
+    onHome && l.href.startsWith('/#') ? l.href.slice(1) : onHome && l.id === 'top' ? '#top' : l.href;
+  const isCurrent = (l: (typeof LINKS)[number]) =>
+    onHome ? active === l.id && l.id !== 'top' : l.href !== '/' && !l.href.startsWith('/#') && pathname.startsWith(l.href);
   const solid = scrolled || open || !onHome;
+  // Dark pages keep a dark bar; light pages a white one.
+  const tone = dark && !open ? 'dark' : 'light';
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ease-[var(--ease)] ${
-        solid ? 'border-b border-line bg-white/72 backdrop-blur-xl backdrop-saturate-150' : 'border-b border-transparent bg-transparent'
+        tone === 'dark'
+          ? `${scrolled ? 'border-b border-white/10 bg-black/72 backdrop-blur-xl backdrop-saturate-150' : 'border-b border-transparent bg-transparent'} nav-dark`
+          : solid
+            ? 'border-b border-line bg-white/72 backdrop-blur-xl backdrop-saturate-150'
+            : 'border-b border-transparent bg-transparent'
       }`}
     >
       <nav aria-label="Main" className="container-wide flex h-[var(--nav-h)] items-center justify-between gap-6">
         <Link
           href={onHome ? '#top' : '/'}
-          className="text-[17px] font-semibold tracking-[-0.02em] text-ink"
+          className={`text-[17px] font-semibold tracking-[-0.02em] ${tone === 'dark' ? 'text-white' : 'text-ink'}`}
           aria-label={`${site.name}, home`}
         >
           Beatrice Capule
@@ -86,33 +102,39 @@ export function SiteNav() {
 
         <ul className="hidden items-center gap-1 md:flex">
           {LINKS.slice(1).map((l, i) => {
-            const current = onHome && active === l.id;
+            const current = isCurrent(l);
             return (
               <li key={l.id} data-load="fade" style={{ ['--i' as string]: i }}>
-                <a
-                  href={href(l.id)}
-                  aria-current={current ? 'true' : undefined}
+                <Link
+                  href={href(l)}
+                  aria-current={current ? (onHome ? 'true' : 'page') : undefined}
                   className={`relative inline-flex min-h-11 items-center px-3 text-[13px] tracking-[-0.005em] transition-colors duration-200 ${
-                    current ? 'text-ink' : 'text-muted hover:text-ink'
+                    tone === 'dark'
+                      ? current
+                        ? 'text-white'
+                        : 'text-white/65 hover:text-white'
+                      : current
+                        ? 'text-ink'
+                        : 'text-muted hover:text-ink'
                   }`}
                 >
                   {l.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-3 bottom-[11px] h-px origin-left bg-ink transition-transform duration-300 ease-[var(--ease)] ${
-                      current ? 'scale-x-100' : 'scale-x-0'
-                    }`}
+                    className={`absolute inset-x-3 bottom-[11px] h-px origin-left transition-transform duration-300 ease-[var(--ease)] ${
+                      tone === 'dark' ? 'bg-white' : 'bg-ink'
+                    } ${current ? 'scale-x-100' : 'scale-x-0'}`}
                   />
-                </a>
+                </Link>
               </li>
             );
           })}
-          <li data-load="fade" style={{ ['--i' as string]: 4 }}>
+          <li data-load="fade" style={{ ['--i' as string]: LINKS.length }}>
             <a
               href={site.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="group ml-2 inline-flex min-h-11 items-center gap-1 px-3 text-[13px] text-accent-ink"
+              className={`group ml-2 inline-flex min-h-11 items-center gap-1 px-3 text-[13px] ${tone === 'dark' ? 'text-[#2997ff]' : 'text-accent-ink'}`}
             >
               Résumé
               <span aria-hidden="true" className="arrow arrow-up text-[11px]">
@@ -134,10 +156,10 @@ export function SiteNav() {
         >
           <span aria-hidden="true" className="relative block h-3 w-[18px]">
             <span
-              className={`absolute left-0 block h-px w-full bg-ink transition-transform duration-300 ease-[var(--ease)] ${open ? 'top-1.5 rotate-45' : 'top-0.5'}`}
+              className={`absolute left-0 block h-px w-full ${tone === 'dark' ? 'bg-white' : 'bg-ink'} transition-transform duration-300 ease-[var(--ease)] ${open ? 'top-1.5 rotate-45' : 'top-0.5'}`}
             />
             <span
-              className={`absolute left-0 block h-px w-full bg-ink transition-transform duration-300 ease-[var(--ease)] ${open ? 'top-1.5 -rotate-45' : 'top-2.5'}`}
+              className={`absolute left-0 block h-px w-full ${tone === 'dark' ? 'bg-white' : 'bg-ink'} transition-transform duration-300 ease-[var(--ease)] ${open ? 'top-1.5 -rotate-45' : 'top-2.5'}`}
             />
           </span>
         </button>
@@ -152,13 +174,14 @@ export function SiteNav() {
         <ul className="m-0 list-none p-0">
           {LINKS.map((l, i) => (
             <li key={l.id} className="mobile-item border-b border-line" style={{ animationDelay: `${60 + i * 50}ms` }}>
-              <a
-                href={href(l.id)}
+              <Link
+                href={href(l)}
                 onClick={() => setOpen(false)}
+                aria-current={isCurrent(l) ? 'page' : undefined}
                 className="flex min-h-16 items-center text-[28px] font-semibold tracking-[-0.03em] text-ink"
               >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
           <li className="mobile-item" style={{ animationDelay: `${60 + LINKS.length * 50}ms` }}>
