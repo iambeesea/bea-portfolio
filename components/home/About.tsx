@@ -45,8 +45,8 @@ export function About({ work, leadership, education }: Props) {
             </p>
             {lead ? (
               <p data-reveal className="m-0" style={{ ['--i' as string]: 2 }}>
-                Today I’m a {lead.role.toLowerCase()} at a {lead.company.toLowerCase()}, building its operations platform, client websites,
-                CRM automations and AI chat agents with AI-assisted development
+                Today I’m a {lead.role.toLowerCase()} at a {lead.company.toLowerCase()}, building its command center, client websites, CRM
+                automations and AI chat agents with AI-assisted development
                 {design ? `, and I design brand and social content as a ${design.role.toLowerCase()} at ${design.company}` : ''}.
               </p>
             ) : null}

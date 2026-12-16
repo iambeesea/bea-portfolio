@@ -43,10 +43,10 @@ export const categories: Category[] = [
     label: 'Software & Apps',
     eyebrow: 'Software & applications',
     title: ['Platforms, dashboards', 'and apps people use daily.'],
-    lede: 'Full-stack applications, from a multi-tenant operations platform and a CRM to a field sales app, a sports platform and civic tools, built with TypeScript, React and the cloud.',
+    lede: 'Full-stack applications, from an agency’s multi-tenant command center and a CRM to a field sales app, a sports platform and civic tools, built with TypeScript, React and the cloud.',
     seoTitle: 'Software & Applications — Full-Stack Developer',
     seoDescription:
-      'Full-stack and front-end applications by Beatrice Capule: an operations platform on Cloudflare Workers, a Next.js CRM, an Expo field sales app and more.',
+      'Full-stack and front-end applications by Beatrice Capule: an agency command center on Cloudflare Workers, a Next.js CRM, an Expo field sales app and more.',
     projects: [
       'operations-platform',
       'seeklab-crm',
@@ -340,7 +340,7 @@ export const automations = [
     title: 'Ad changes, flagged within minutes',
     before: 'A paused or switched-off campaign was often noticed about a week later.',
     after:
-      'The operations platform watches Meta and Google and alerts the team within minutes, plus payment-failure monitoring across Stripe, Meta and Google.',
+      'The command center watches Meta and Google and alerts the team within minutes, plus payment-failure monitoring across Stripe, Meta and Google.',
     stack: 'Meta and Google Ads APIs, scheduled jobs, alerts',
   },
   {

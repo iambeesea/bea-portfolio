@@ -146,7 +146,7 @@ export const fallbackContent: PortfolioContent = {
     },
     {
       slug: 'operations-platform',
-      name: 'Agency Operations Platform',
+      name: 'Agency Command Center',
       tag: 'Operations platform',
       role: 'Full-Stack Developer',
       year: '2026 – Present',
@@ -154,12 +154,18 @@ export const fallbackContent: PortfolioContent = {
       tags: ['Operations platform', 'Full-Stack Developer'],
       ar: '16 / 10',
       description:
-        'A multi-tenant operations platform for a marketing agency: write a post once and publish it to every client’s website, then run accounts, receivables, ads reporting, onboarding and referrals in one place.',
-      stack: ['TypeScript', 'Hono', 'Cloudflare Workers', 'Cloudflare D1', 'Vite', 'Vitest'],
+        'The command center a marketing agency runs on: CRM and leads, account management, receivables and billing, onboarding, projects, support, ads reporting and blog publishing to every client’s website, in one multi-tenant platform.',
+      stack: ['TypeScript', 'Hono', 'Cloudflare Workers', 'Cloudflare D1', 'Vitest', 'Claude API', 'GoHighLevel API', 'Stripe', 'DocuSign'],
       features: [
-        'Write once, publish everywhere: a live publishing queue sends each post to every selected client site and tracks each company as pending, processing, published or failed, so a failure can be retried without touching the rest.',
-        'Every client in one network: each company carries its users, live posts and queue, and connects to its website by webhook, deploy hook or a commit straight to its own Git repository.',
-        'Business intelligence: ads reporting across Google, Meta, Apple Maps and Microsoft Advertising, next to account management, accounts receivable and referral tracking.',
+        'Blog publishing to every client site: write a post once, with Claude drafting on request, send it through review, then publish it to each selected client’s website, tracked company by company as pending, processing, published or failed, so one failure can be retried without touching the rest.',
+        'Every client connected: each company carries its users, posts and queue, and connects to its website by webhook, deploy hook or a commit straight to its own Git repository.',
+        'Business intelligence and ads reporting: client performance, ads reporting across Google, Meta, Microsoft Advertising, Apple Maps and TikTok, revenue attribution from leads to revenue, and alerts within minutes when an ad account or campaign changes.',
+        'CRM and leads: companies, contacts and opportunities with a sales pipeline, and a leads workspace where ad leads are qualified as MQLs and turned into CRM contacts.',
+        'Account management: every client account with its services, team, budgets and parent and child accounts, and an activity log filled by Gmail and calendar sync.',
+        'Accounts receivable and finance: quotes, agreements sent for signature through DocuSign, Stripe payments, renewals, churn, referral credits, rebilled CRM usage, and a financial overview of recurring revenue and cash by category.',
+        'Billing alerts: payment-failure monitoring across Stripe, Meta, Google and billing email, with banners, billing holds and one notice per person.',
+        'Onboarding, projects, tasks and support: a client tracker with milestones, projects and tasks with workload and board views, task estimates suggested by Claude for a person to review, and support tickets.',
+        'Referral program: referrers, submissions and booked referrals, with credits applied to the client’s account.',
       ],
       showFeatures: true,
       featureImages: [
@@ -168,9 +174,15 @@ export const fallbackContent: PortfolioContent = {
         '/images/projects/ops-platform-ads.webp',
       ],
       overview:
-        'An internal operations platform for a marketing agency. It started as a content hub, where the team writes a blog post once and publishes it to every client’s website while tracking delivery company by company, and has grown into the place the agency runs its work: client accounts and onboarding, accounts receivable and renewals, ads reporting, referrals and an activity log of every change. Each client’s data is kept separate, and every publishing step is recorded in an audit log.',
+        'The internal command center for a US marketing agency, used by its team every day. It started as a content hub for publishing one blog post to every client’s website and has grown into the system the agency runs on: CRM and leads, account management, receivables and billing, onboarding, projects and tasks, support, business intelligence and ads reporting, and referrals. Each client’s data is kept separate, and every change is recorded in an audit log.',
+      problem:
+        'Client details, money and reporting were spread across the CRM, spreadsheets, Stripe, the ad platforms and email, so seeing where a client stood, or noticing a paused campaign or a failed payment, depended on someone checking by hand.',
       roleDetail:
-        'Designing and building the platform as its full-stack developer, from the data model and publishing pipeline to the interface.',
+        'Full-stack developer and now the main owner of its operations modules: I build features end to end, from the data model and migrations to the screens, integrations and tests, working with Claude Code, and write the briefs and daily updates for the team.',
+      solution:
+        'One platform on Cloudflare Workers and a D1 database that reads from and writes to GoHighLevel, Stripe, DocuSign, Gmail, Google Calendar, Google Sheets and the ad platforms, so each screen shows live figures and says where a number came from or when data is missing.',
+      process:
+        'Built in small, reviewed pull requests with tests alongside: more than 480 commits, 111 database migrations and 187 test files so far, with Vitest running the real migrations against a local database.',
       thumbnailUrl: '/images/projects/ops-platform.webp',
     },
     {
@@ -486,9 +498,9 @@ export const fallbackContent: PortfolioContent = {
       dates: '2026',
       place: 'Remote',
       summary:
-        'Leading software development for a US marketing agency: building its internal operations platform, client websites, CRM automations and AI chat agents, and taking each from the first brief to production and ongoing improvement.',
+        'Leading software development for a US marketing agency: building its internal command center, client websites, CRM automations and AI chat agents, and taking each from the first brief to production and ongoing improvement.',
       bullets: [
-        'Build the agency’s internal operations platform on Cloudflare Workers: client accounts and contacts, opportunities with automatic proration, accounts receivable and rebilling, onboarding tracking, and a client activity log fed by Gmail and calendar sync.',
+        'Build the agency’s internal command center on Cloudflare Workers: client accounts and contacts, opportunities with automatic proration, accounts receivable and rebilling, onboarding tracking, and a client activity log fed by Gmail and calendar sync.',
         'Built ads reporting across Google, Meta, Apple Maps and Microsoft Advertising, with monthly PDF reports and leads, appointments and revenue pulled read-only from the CRM.',
         'Build client websites in Next.js on Cloudflare Pages, from design handoff to launch: lead forms connected to GoHighLevel, Google Tag Manager, Cloudflare Turnstile spam protection, and full rebuilds of existing sites.',
         'Set up GoHighLevel workflows, a recruiting funnel, and AI chat agents that answer Facebook and Instagram messages, qualify leads and book appointments.',
