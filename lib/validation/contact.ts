@@ -1,4 +1,8 @@
 import { z } from 'zod';
+
+// Validate without generated code: the site's security policy blocks eval, and Zod's
+// check for it would otherwise be reported as a policy violation in the browser.
+z.config({ jitless: true });
 import type { ContactResult } from '@/types/content';
 
 /** Shared by the browser (instant feedback) and the server action (the real check). */

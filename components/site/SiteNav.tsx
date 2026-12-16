@@ -88,7 +88,7 @@ export function SiteNav() {
           {LINKS.slice(1).map((l, i) => {
             const current = onHome && active === l.id;
             return (
-              <li key={l.id} data-reveal="fade" style={{ ['--i' as string]: i }}>
+              <li key={l.id} data-load="fade" style={{ ['--i' as string]: i }}>
                 <a
                   href={href(l.id)}
                   aria-current={current ? 'true' : undefined}
@@ -107,7 +107,7 @@ export function SiteNav() {
               </li>
             );
           })}
-          <li data-reveal="fade" style={{ ['--i' as string]: 4 }}>
+          <li data-load="fade" style={{ ['--i' as string]: 4 }}>
             <a
               href={site.resume}
               target="_blank"

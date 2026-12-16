@@ -29,10 +29,10 @@ export default async function ServicesPage() {
       <main className="page-in pt-[var(--nav-h)]">
         {/* Hero */}
         <section className="container-wide pt-[clamp(64px,11vw,160px)] pb-[clamp(64px,9vw,128px)]">
-          <p data-reveal="fade" className="text-eyebrow m-0">
+          <p data-load="fade" className="text-eyebrow m-0">
             Services
           </p>
-          <h1 data-reveal="mask" className="m-0 mt-5 text-[clamp(44px,7.4vw,108px)] leading-[0.98] font-semibold tracking-[-0.045em]">
+          <h1 data-load="mask" className="m-0 mt-5 text-[clamp(44px,7.4vw,108px)] leading-[0.98] font-semibold tracking-[-0.045em]">
             <span className="line" style={{ ['--l' as string]: 0 }}>
               <span>I design it, build it,</span>
             </span>
@@ -41,7 +41,7 @@ export default async function ServicesPage() {
             </span>
           </h1>
           <div className="mt-[clamp(40px,6vw,80px)] grid gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7" data-reveal style={{ ['--i' as string]: 4 }}>
+            <div className="lg:col-span-7" data-load style={{ ['--i' as string]: 2 }}>
               <p className="m-0 max-w-[46ch] text-lede text-body">
                 One person for your brand visuals, your social media, your website, the automations behind it, and the reels that promote
                 it, so nothing gets lost between handoffs.

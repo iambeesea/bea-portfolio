@@ -200,13 +200,15 @@
   opacity: 1;
   transform: none;
 }
-[data-reveal='mask'] .line {
+[data-reveal='mask'] .line,
+[data-load='mask'] .line {
   display: block;
   overflow: hidden;
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
 }
-[data-reveal='mask'] .line > span {
+[data-reveal='mask'] .line > span,
+[data-load='mask'] .line > span {
   display: inline-block;
 }
 .js [data-reveal='mask'] .line > span {
@@ -248,6 +250,49 @@
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
+  }
+}
+
+/* Content already on screen when a page opens animates in on first paint with
+   CSS alone, so it never waits for scripts (and counts as painted right away). */
+[data-load] {
+  animation: load-up var(--dur-enter) var(--ease) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+[data-load='fade'] {
+  animation-name: load-fade;
+}
+[data-load='mask'] {
+  animation: none;
+}
+[data-load='mask'] .line > span {
+  animation: line-up var(--dur-reveal) var(--ease) both;
+  animation-delay: calc((var(--i, 0) + var(--l, 0)) * var(--stagger));
+}
+@keyframes load-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes load-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes line-up {
+  from {
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    transform: none;
   }
 }
 

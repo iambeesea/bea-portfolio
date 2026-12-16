@@ -82,11 +82,11 @@ export default async function ProjectPage({ params }: Params) {
             </span>
             All work
           </Link>
-          <p data-reveal="fade" className="m-0 mt-8 text-[15px] text-muted tabular-nums">
+          <p data-load="fade" className="m-0 mt-8 text-[15px] text-muted tabular-nums">
             {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
           </p>
-          <MaskText as="h1" lines={[p.name]} className="m-0 mt-3 text-display text-ink" delay={1} />
-          <p data-reveal className="m-0 mt-8 max-w-[44ch] text-lede text-body" style={{ ['--i' as string]: 3 }}>
+          <MaskText as="h1" lines={[p.name]} className="m-0 mt-3 text-display text-ink" delay={1} load />
+          <p data-load className="m-0 mt-8 max-w-[44ch] text-lede text-body" style={{ ['--i' as string]: 2 }}>
             {p.description}
           </p>
 
