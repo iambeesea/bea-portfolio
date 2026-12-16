@@ -17,7 +17,7 @@ export const site = {
    * Shown in the hero when set, e.g. 'Open to full-time roles'. Leave empty to
    * make no availability claim.
    */
-  availability: '' as string,
+  availability: 'Open to full-time, contract and freelance work' as string,
   /** Public address of the site; set NEXT_PUBLIC_SITE_URL in production. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
 } as const;

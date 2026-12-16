@@ -178,7 +178,7 @@ export const fallbackContent: PortfolioContent = {
       problem:
         'Client details, money and reporting were spread across the CRM, spreadsheets, Stripe, the ad platforms and email, so seeing where a client stood, or noticing a paused campaign or a failed payment, depended on someone checking by hand.',
       roleDetail:
-        'Full-stack developer and now the main owner of its operations modules: I build features end to end, from the data model and migrations to the screens, integrations and tests, working with Claude Code, and write the briefs and daily updates for the team.',
+        'Full-stack developer and later the main owner of its operations modules: I built features end to end, from the data model and migrations to the screens, integrations and tests, working with Claude Code, and wrote the briefs and daily updates for the team.',
       solution:
         'One platform on Cloudflare Workers and a D1 database that reads from and writes to GoHighLevel, Stripe, DocuSign, Gmail, Google Calendar, Google Sheets and the ad platforms, so each screen shows live figures and says where a number came from or when data is missing.',
       process:
@@ -498,15 +498,15 @@ export const fallbackContent: PortfolioContent = {
       dates: '2026',
       place: 'Remote',
       summary:
-        'Leading software development for a US marketing agency: building its internal command center, client websites, CRM automations and AI chat agents, and taking each from the first brief to production and ongoing improvement.',
+        'Led software development for a US marketing agency: built its internal command center, client websites, CRM automations and AI chat agents, and took each from the first brief to production and ongoing improvement.',
       bullets: [
-        'Build the agency’s internal command center on Cloudflare Workers: client accounts and contacts, opportunities with automatic proration, accounts receivable and rebilling, onboarding tracking, and a client activity log fed by Gmail and calendar sync.',
+        'Built the agency’s internal command center on Cloudflare Workers: client accounts and contacts, opportunities with automatic proration, accounts receivable and rebilling, onboarding tracking, and a client activity log fed by Gmail and calendar sync.',
         'Built ads reporting across Google, Meta, Apple Maps and Microsoft Advertising, with monthly PDF reports and leads, appointments and revenue pulled read-only from the CRM.',
-        'Build client websites in Next.js on Cloudflare Pages, from design handoff to launch: lead forms connected to GoHighLevel, Google Tag Manager, Cloudflare Turnstile spam protection, and full rebuilds of existing sites.',
+        'Built client websites in Next.js on Cloudflare Pages, from design handoff to launch: lead forms connected to GoHighLevel, Google Tag Manager, Cloudflare Turnstile spam protection, and full rebuilds of existing sites.',
         'Set up GoHighLevel workflows, a recruiting funnel, and AI chat agents that answer Facebook and Instagram messages, qualify leads and book appointments.',
         'Built features for a field sales mobile app in Expo, including freehand territory drawing on iOS.',
         'Set up seasonal online-store campaigns, such as a 12-day holiday collection and Black Friday offers.',
-        'Run acceptance audits against requirements, and write documentation and daily progress updates for the team.',
+        'Ran acceptance audits against requirements, and wrote documentation and daily progress updates for the team.',
       ],
       tags: [],
       media: [],
@@ -518,7 +518,7 @@ export const fallbackContent: PortfolioContent = {
       dates: '2026',
       place: 'Hybrid',
       summary:
-        'Creating digital design materials and translating project requirements into clean, user-focused visual experiences. The role allows me to combine design thinking with my technical background, strengthening the way I approach visual communication, interface design, and the overall experience of digital products.',
+        'Created digital design materials and translated project requirements into clean, user-focused visual experiences. The role let me combine design thinking with my technical background, strengthening the way I approach visual communication, interface design, and the overall experience of digital products.',
       bullets: [],
       tags: [],
       media: [],

@@ -55,9 +55,9 @@ export function Hero({ currentRole }: Props) {
             >
               {currentRole ? (
                 <div>
-                  <dt className="sr-only">Currently</dt>
+                  <dt className="sr-only">Most recent role</dt>
                   <dd className="m-0">
-                    <span className="text-ink">{currentRole.role}</span>
+                    <span className="text-ink">Previously {currentRole.role}</span>
                     <br />
                     {currentRole.company}
                   </dd>
@@ -68,7 +68,7 @@ export function Hero({ currentRole }: Props) {
                 <dd className="m-0">
                   <span className="text-ink">Based in the Philippines</span>
                   <br />
-                  {site.availability || 'Working with teams in the US'}
+                  {site.availability || 'Remote-ready'}
                 </dd>
               </div>
             </dl>

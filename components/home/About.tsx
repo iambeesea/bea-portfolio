@@ -45,14 +45,20 @@ export function About({ work, leadership, education }: Props) {
             </p>
             {lead ? (
               <p data-reveal className="m-0" style={{ ['--i' as string]: 2 }}>
-                Today I’m a {lead.role.toLowerCase()} at a {lead.company.toLowerCase()}, building its command center, client websites, CRM
-                automations and AI chat agents with AI-assisted development
-                {design ? `, and I design brand and social content as a ${design.role.toLowerCase()} at ${design.company}` : ''}.
+                Most recently I was the {lead.role.toLowerCase()} at a {lead.company.toLowerCase()}, where I built its command center,
+                client websites, CRM automations and AI chat agents with AI-assisted development
+                {design ? `. I also designed brand and social content as a ${design.role.toLowerCase()} at ${design.company}` : ''}.
               </p>
             ) : null}
+            <p data-reveal className="m-0 text-ink" style={{ ['--i' as string]: 3 }}>
+              What I can do for your team: build full-stack web apps, dashboards and internal tools in TypeScript, React and Next.js;
+              automate workflows and connect CRMs, APIs and AI agents; design and ship websites from the first layout to launch; and produce
+              AI video and brand visuals. I work fast with AI tools like Claude Code, and I still review, test and stand behind everything I
+              ship.
+            </p>
             {leadership.length ? (
-              <p data-reveal className="m-0" style={{ ['--i' as string]: 3 }}>
-                Outside of work I lead in my community, as Sangguniang Kabataan Chairperson for Barangay Bulihan and as President of the
+              <p data-reveal className="m-0" style={{ ['--i' as string]: 4 }}>
+                Outside of work I’ve led in my community, as Sangguniang Kabataan Chairperson for Barangay Bulihan and as President of the
                 Rotaract Club of Malolos Capital, running youth programs and service projects with the people behind them.
               </p>
             ) : null}
@@ -72,7 +78,7 @@ export function About({ work, leadership, education }: Props) {
               Software development, AI automation, AI video and digital design
             </Fact>
             <Fact label="Based in" i={3}>
-              The Philippines, working with teams in the US and beyond
+              The Philippines, experienced working remotely with a US team
             </Fact>
             <Fact label="Leadership" i={4}>
               {leadership.map((l) => (
