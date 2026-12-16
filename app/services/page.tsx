@@ -42,7 +42,7 @@ export default async function ServicesPage() {
             </span>
           </h1>
           <div className="mt-[clamp(40px,6vw,80px)] grid gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7" data-load style={{ ['--i' as string]: 2 }}>
+            <div className="lg:col-span-7">
               <p className="m-0 max-w-[46ch] text-lede text-body">
                 One person for your brand visuals, your social media, your website, the automations behind it, and the reels that promote
                 it, so nothing gets lost between handoffs.
@@ -58,8 +58,8 @@ export default async function ServicesPage() {
             </div>
             <dl
               className="m-0 grid grid-cols-3 gap-6 border-t border-line pt-6 lg:col-span-5"
-              data-reveal="fade"
-              style={{ ['--i' as string]: 6 }}
+              data-load="fade"
+              style={{ ['--i' as string]: 3 }}
             >
               {[
                 ['4 years', 'of front-end experience'],
