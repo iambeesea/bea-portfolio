@@ -36,7 +36,7 @@ export const categories: Category[] = [
     seoTitle: 'Client Websites — Next.js Web Design & Development',
     seoDescription:
       'Client websites designed and built by Beatrice Capule: custom Next.js sites on Cloudflare Pages with CRM-connected lead forms, schema and performance-tuned pages.',
-    projects: ['client-websites', 'church-insurance-website', 'mobile-detailing-website', 'community-website'],
+    projects: ['client-websites'],
   },
   {
     slug: 'applications',
@@ -92,7 +92,7 @@ export const categories: Category[] = [
     seoTitle: 'UI/UX, Graphic Design & Branding',
     seoDescription:
       'UI/UX and graphic design by Beatrice Capule: website designs in Figma, Instagram carousels and social systems, and menu design for brands.',
-    projects: ['mobile-detailing-website', 'community-website', 'trey-social-media', 'rion-events', 'kata-consulting', 'trey-coffee-menu'],
+    projects: ['client-websites', 'trey-social-media', 'rion-events', 'kata-consulting', 'trey-coffee-menu'],
   },
 ];
 
@@ -106,9 +106,6 @@ const STATUS: Record<string, Status> = {
   'ics-alumni': 'Live',
   'operations-platform': 'In use',
   courtmate: 'In development',
-  'church-insurance-website': 'Pre-launch',
-  'mobile-detailing-website': 'Design',
-  'community-website': 'Design',
 };
 
 export const statusOf = (slug: string): Status | undefined => STATUS[slug];
@@ -118,7 +115,7 @@ export const STATUS_NOTE: Record<Status, string> = {
   'In use': 'In daily use by the team',
   'In development': 'Still being built',
   'Pre-launch': 'Built, on staging before launch',
-  Design: 'Website design, handed off for development',
+  Design: 'Website design in Figma',
 };
 
 /** The collections a project belongs to. */
@@ -138,13 +135,16 @@ export const FEATURED = ['operations-platform', 'euro-link-industrial', 'client-
 /* Client websites                                                      */
 /* ------------------------------------------------------------------ */
 
-/** Launch status of the anonymous client sites, keyed by screenshot name. Unlisted sites show no status. */
-const SITE_STATUS: Record<string, Status> = {
-  'client-site-commercial-roofing': 'Pre-launch',
-  'client-site-pools-patios': 'Pre-launch',
-  'client-site-roofing': 'Pre-launch',
-  'client-site-insurance': 'Pre-launch',
-  'client-site-hookah-lounge': 'Live',
+/** Launch status and my part for each client site, keyed by screenshot name. Unlisted sites show no status. */
+const SITE_META: Record<string, { status?: Status; role?: string; stack?: string }> = {
+  'church-insurance': { status: 'Pre-launch', role: 'Development', stack: 'Next.js, TypeScript, Cloudflare Pages' },
+  'client-site-commercial-roofing': { status: 'Pre-launch' },
+  'client-site-pools-patios': { status: 'Pre-launch' },
+  'client-site-roofing': { status: 'Pre-launch' },
+  'client-site-insurance': { status: 'Pre-launch' },
+  'client-site-hookah-lounge': { status: 'Live' },
+  detailing: { status: 'Design', role: 'Website design', stack: 'Figma' },
+  'community-site': { status: 'Design', role: 'Website design', stack: '' },
 };
 
 export type ClientSite = {
@@ -166,42 +166,31 @@ const fileKey = (src?: string) =>
     ?.replace(/\.\w+$/, '') ?? '';
 
 /**
- * Every client website as one list: the church site, which has a case study of
- * its own, then the sites inside the "Client Websites" project (names hidden).
- * The design-only projects for the detailing business and the community are
- * the same clients as built sites in this list, so they are not listed twice.
+ * Every website in the "Client Websites" project as one list (business names
+ * hidden). Entries without a screenshot, such as the note about work across the
+ * agency's other sites, stay on the project page only.
  */
 export function clientSites(projects: Project[]): ClientSite[] {
   const collection = projects.find((p) => p.slug === 'client-websites');
-  const fromCollection: ClientSite[] = (collection?.features ?? []).map((text, i) => {
+  return (collection?.features ?? []).flatMap((text, i) => {
     const image = collection?.featureImages?.[i];
+    if (!image) return [];
     const m = text.match(/^([^:]{3,80}):\s+(.*)$/s);
-    const key = fileKey(image) || `site-${i}`;
-    return {
-      key,
-      industry: m ? m[1] : `Client website ${i + 1}`,
-      summary: m ? m[2].charAt(0).toUpperCase() + m[2].slice(1) : text,
-      image,
-      status: SITE_STATUS[key],
-      href: '/work/client-websites',
-      role: 'Design and development',
-      stack: 'Next.js, Cloudflare Pages',
-    };
+    const key = fileKey(image);
+    const meta = SITE_META[key] ?? {};
+    return [
+      {
+        key,
+        industry: m ? m[1] : `Client website ${i + 1}`,
+        summary: m ? m[2].charAt(0).toUpperCase() + m[2].slice(1) : text,
+        image,
+        status: meta.status,
+        href: '/work/client-websites',
+        role: meta.role ?? 'Design and development',
+        stack: meta.stack ?? 'Next.js, Cloudflare Pages',
+      },
+    ];
   });
-  const own = ['church-insurance-website']
-    .map((s) => projects.find((p) => p.slug === s))
-    .filter((p): p is Project => Boolean(p))
-    .map((p) => ({
-      key: p.slug,
-      industry: p.name,
-      summary: p.description,
-      image: p.thumbnailUrl,
-      status: statusOf(p.slug),
-      href: `/work/${p.slug}`,
-      role: p.role,
-      stack: p.stack.join(', '),
-    }));
-  return [...own, ...fromCollection];
 }
 
 /* ------------------------------------------------------------------ */
@@ -413,3 +402,9 @@ export const videoBriefs: Record<string, { label: string; text: string }[]> = {
     { label: 'Intended use', text: 'Euro Link Industrial’s social media, as 9:16 reels.' },
   ],
 };
+
+/** Notes in the "Client Websites" project that aren't a single site (no screenshot), e.g. work across other sites. */
+export function clientSiteNotes(projects: Project[]): string[] {
+  const collection = projects.find((p) => p.slug === 'client-websites');
+  return (collection?.features ?? []).filter((_, i) => !collection?.featureImages?.[i]);
+}

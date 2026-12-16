@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { Media } from '@/components/site/Media';
 import { MaskText } from '@/components/site/MaskText';
-import { projectsIn } from '@/lib/work';
+import { FEATURED, projectsIn } from '@/lib/work';
 import type { Project } from '@/types/content';
 
 /** Section 07: UI/UX, social and brand design, as an editorial mosaic. */
 export function DesignWork({ projects }: { projects: Project[] }) {
-  const items = projectsIn('design', projects).slice(0, 5);
+  const items = projectsIn('design', projects)
+    .filter((p) => !FEATURED.includes(p.slug))
+    .slice(0, 5);
   if (!items.length) return null;
 
   return (

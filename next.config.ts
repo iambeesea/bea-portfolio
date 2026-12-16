@@ -24,6 +24,14 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: supabaseHost ? [{ protocol: 'https', hostname: supabaseHost, pathname: '/storage/v1/object/public/portfolio/**' }] : [],
   },
+  // Websites that used to have their own page now live in Client Websites.
+  async redirects() {
+    return ['church-insurance-website', 'mobile-detailing-website', 'community-website'].map((slug) => ({
+      source: `/work/${slug}`,
+      destination: '/work/client-websites',
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       {

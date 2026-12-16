@@ -7,8 +7,7 @@ import type { Project } from '@/types/content';
 
 /**
  * Section 05: every client website in one rail that scrolls sideways with snap
- * points, like a product line-up. The church site and the design-only sites
- * sit with the rest.
+ * points, like a product line-up: everything in the Client Websites project.
  */
 export function Websites({ projects }: { projects: Project[] }) {
   const sites = clientSites(projects);

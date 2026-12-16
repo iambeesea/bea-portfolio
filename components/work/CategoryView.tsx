@@ -5,7 +5,7 @@ import { Automations } from '@/components/work/Automations';
 import { ClientSites } from '@/components/work/ClientSites';
 import { CollectionNav } from '@/components/work/CollectionNav';
 import { ProjectCard } from '@/components/work/ProjectCard';
-import { clientSites, projectsIn, videoGroups, type Category } from '@/lib/work';
+import { clientSiteNotes, clientSites, projectsIn, videoGroups, type Category } from '@/lib/work';
 import type { Project } from '@/types/content';
 
 /** A shareable collection page, e.g. /work/ai-videos, with work chosen for one kind of role. */
@@ -63,6 +63,21 @@ export function CategoryView({ category: c, projects }: { category: Category; pr
             </p>
           </div>
           <ClientSites sites={clientSites(projects)} />
+          {clientSiteNotes(projects).map((note) => {
+            const m = note.match(/^([^:]{3,80}):\s+(.*)$/s);
+            return (
+              <div
+                key={note}
+                data-reveal="fade"
+                className="mt-[clamp(48px,6vw,80px)] rounded-[var(--radius-lg)] bg-panel p-[clamp(24px,3vw,40px)]"
+              >
+                <h3 className="m-0 text-[19px] font-semibold tracking-[-0.02em] text-ink">{m ? m[1] : 'Also'}</h3>
+                <p className="m-0 mt-2 max-w-[70ch] text-[17px] leading-relaxed text-body">
+                  {m ? m[2].charAt(0).toUpperCase() + m[2].slice(1) : note}
+                </p>
+              </div>
+            );
+          })}
         </section>
       ) : null}
 
@@ -88,7 +103,7 @@ export function CategoryView({ category: c, projects }: { category: Category; pr
           <div className={cinematic ? 'container-wide' : ''}>
             <div className="mb-10 border-t border-line pt-6">
               <h2 id="projects-title" className="m-0 text-[clamp(24px,2.4vw,32px)] font-semibold tracking-[-0.025em] text-ink">
-                {c.slug === 'websites' ? 'Case studies' : 'Projects'}
+                {c.slug === 'websites' ? 'The full case study' : 'Projects'}
               </h2>
             </div>
             <div className="grid gap-x-[clamp(16px,2.4vw,32px)] gap-y-[clamp(48px,6vw,80px)] sm:grid-cols-2 xl:grid-cols-3">

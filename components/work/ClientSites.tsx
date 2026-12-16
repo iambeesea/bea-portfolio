@@ -4,8 +4,7 @@ import { StatusPill } from '@/components/work/ProjectCard';
 import type { ClientSite } from '@/lib/work';
 
 /**
- * Every client website in one grid, the church site and the design-only
- * sites included. Client names stay hidden; each card says what the business
+ * Every client website in one grid, from the Client Websites project. Client names stay hidden; each card says what the business
  * does, what was built, and whether it has launched.
  */
 export function ClientSites({ sites, limit }: { sites: ClientSite[]; limit?: number }) {
