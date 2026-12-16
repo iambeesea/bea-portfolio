@@ -1,8 +1,6 @@
 # Bea Portfolio
 
-Beatrice Capule's portfolio: a single-page, animated "constellation" site built with Next.js, React, TypeScript, Tailwind CSS and Supabase, deployed on Vercel.
-
-The design comes from the Claude Design project "Bea Portfolio (Try)".
+Beatrice Capule's portfolio: a white, typography-first site with a page for every project, built with Next.js, React, TypeScript, Tailwind CSS and Supabase, deployed on Vercel.
 
 ## Run it locally
 
@@ -13,58 +11,62 @@ npm run dev
 
 Open http://localhost:3000. No environment variables are needed to run: without Supabase the site shows its built-in content, and the contact form tells visitors to email instead.
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Development server |
-| `npm run build` | Production build |
-| `npm run start` | Serve the production build |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | TypeScript, no output |
-| `npm run format` | Prettier |
+| Command             | What it does               |
+| ------------------- | -------------------------- |
+| `npm run dev`       | Development server         |
+| `npm run build`     | Production build           |
+| `npm run start`     | Serve the production build |
+| `npm run lint`      | ESLint                     |
+| `npm run typecheck` | TypeScript, no output      |
+| `npm run format`    | Prettier                   |
 
 ## How it is organised
 
 ```
 app/                    Routes, metadata, sitemap, robots, manifest, error pages
+  page.tsx              Home: hero, work, about, experience, skills, contact
+  work/[slug]/page.tsx  One page per project
+  services/page.tsx     Services
   actions/contact.ts    Contact form server action (validation, rate limit, Supabase)
+  globals.css           Design tokens, type scale, motion system
 components/
-  experience/           The interactive stage and its host component
-  layout/               Navigation
-  sections/             Hero, Journey, About, Experience, Tech, Work, Contact
-  overlays/             Intro, case study, lightbox
-  projects/             Project card
+  home/                 The home page sections
+  site/                 Navigation, footer, contact form, media, masked text, reveal observer
+  services/             Project card used on the Services page
   seo/                  Structured data
 lib/
-  content/              Content loader, built-in content, tech list
-  experience/           Animation engine and view helpers
+  content/              Content loader, built-in content, skills list
   supabase/             Server clients (public and service role)
   validation/           Contact form schema (shared by browser and server)
   site.ts               Name, email, links, SEO defaults
+  services.ts           Services page content
 types/                  Content and database types
 supabase/               Database migration and seed data
-public/                 Photos and tech icons
+public/                 Photos, project images, reels and the résumé
 ```
 
 ### How a page is built
 
-1. `app/page.tsx` runs on the server and loads projects and experience from Supabase (`lib/content`).
-2. If Supabase is not configured, unreachable or empty, it uses `lib/content/fallback.ts`, so the page never breaks because of the database.
-3. The content is passed to `PortfolioExperience`, the one client component, which renders the sections and runs the animation engine.
-4. The page is cached and refreshed every five minutes, so edits made in Supabase appear without a redeploy.
+1. Pages run on the server and load projects and experience from Supabase (`lib/content`).
+2. If Supabase is not configured, unreachable or empty, they use `lib/content/fallback.ts`, so the site never breaks because of the database.
+3. Pages are cached and refreshed every five minutes, so edits made in Supabase appear without a redeploy. A new project gets its page at `/work/<slug>` automatically.
+4. The only client components are the navigation, the contact form, copy-email, the old-link redirect (`/#work/<slug>` → `/work/<slug>`) and the reveal observer.
 
 ### Where to change things
 
-| To change | Edit |
-| --- | --- |
-| Projects, experience, leadership, education | Supabase tables (or `lib/content/fallback.ts`) |
-| Tech constellation | `lib/content/technologies.ts` |
-| Name, email, LinkedIn, SEO title and description | `lib/site.ts` |
-| Colours and fonts | `app/globals.css`, `app/layout.tsx` |
-| A section's layout or copy | `components/sections/` |
+| To change                                     | Edit                                                                     |
+| --------------------------------------------- | ------------------------------------------------------------------------ |
+| Projects, experience, leadership, education   | Supabase tables (or `lib/content/fallback.ts`)                           |
+| Skills                                        | `lib/content/technologies.ts` (grouping in `components/home/Skills.tsx`) |
+| Name, email, links, SEO title and description | `lib/site.ts`                                                            |
+| Colours, type scale, spacing, motion timings  | `app/globals.css` (tokens at the top)                                    |
+| A section's layout or copy                    | `components/home/`                                                       |
 
-### The animation engine
+### Design system and motion
 
-`lib/experience/engine.ts` holds the scroll, canvas, sound and hover effects, carried over from the design prototype. It drives the page directly through refs and `data-*` attributes, so it is the one file excluded from type-checking (`// @ts-nocheck`), and the sections keep the design's inline styles because the engine reads and resets them. Tailwind supplies the design tokens (`bg-bg`, `text-ink`, `font-wide`, …) and styles everything outside the engine.
+`app/globals.css` holds the tokens: colours (white, `#F5F5F7`, `#1D1D1F`, one blue accent), container widths, radii, and motion timings with one easing curve. Type uses Inter through `next/font`, with utilities such as `text-display`, `text-headline` and `text-title`.
+
+Motion is CSS-first. Elements marked `data-reveal` start hidden only when scripting runs, and `RevealObserver` adds `.is-in` as they enter the screen: `mask` raises headline lines from behind a clip, `image` opens a curtain over a picture, and `fade` fades in. Parallax and scale-in on the lead project use native scroll-driven animations where the browser supports them. Everything respects `prefers-reduced-motion`, and nothing takes over scrolling.
 
 ## Supabase
 
@@ -91,17 +93,17 @@ Contact messages arrive in the `contact_messages` table. If `RESEND_API_KEY` is 
 
 ## Environment variables
 
-| Name | Required | Purpose |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | In production | Public address of the site, for canonical URLs, the sitemap and link previews |
-| `NEXT_PUBLIC_SUPABASE_URL` | For Supabase | Project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | For Supabase | Public key; limited by Row Level Security to reading published content |
-| `SUPABASE_SERVICE_ROLE_KEY` | For the contact form | Secret, server only; stores contact messages |
-| `RESEND_API_KEY` | For email notifications | Secret, server only; emails you each new contact message |
-| `CONTACT_NOTIFY_EMAIL` | No | Where notifications go; defaults to the email in `lib/site.ts` |
-| `CONTACT_FROM_EMAIL` | No | Sender address, once a domain is verified in Resend |
-| `CRON_SECRET` | In production | Secret; authorises the daily keep-alive ping (Vercel Cron) |
-| `CONTACT_IP_SALT` | No | Random string that salts the hashed sender address used for rate limiting |
+| Name                            | Required                | Purpose                                                                       |
+| ------------------------------- | ----------------------- | ----------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`          | In production           | Public address of the site, for canonical URLs, the sitemap and link previews |
+| `NEXT_PUBLIC_SUPABASE_URL`      | For Supabase            | Project URL                                                                   |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | For Supabase            | Public key; limited by Row Level Security to reading published content        |
+| `SUPABASE_SERVICE_ROLE_KEY`     | For the contact form    | Secret, server only; stores contact messages                                  |
+| `RESEND_API_KEY`                | For email notifications | Secret, server only; emails you each new contact message                      |
+| `CONTACT_NOTIFY_EMAIL`          | No                      | Where notifications go; defaults to the email in `lib/site.ts`                |
+| `CONTACT_FROM_EMAIL`            | No                      | Sender address, once a domain is verified in Resend                           |
+| `CRON_SECRET`                   | In production           | Secret; authorises the daily keep-alive ping (Vercel Cron)                    |
+| `CONTACT_IP_SALT`               | No                      | Random string that salts the hashed sender address used for rate limiting     |
 
 Never commit real keys. `.env*` files are ignored by git, except `.env.example`.
 

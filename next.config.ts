@@ -18,9 +18,7 @@ const csp = [
 ].join('; ');
 
 const nextConfig: NextConfig = {
-  // The animation engine registers observers and loops on mount; Strict Mode's
-  // development-only double mount would start them twice.
-  reactStrictMode: false,
+  reactStrictMode: true,
   poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp'],

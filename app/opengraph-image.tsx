@@ -15,19 +15,19 @@ export default function OpenGraphImage() {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        padding: 72,
-        background: 'radial-gradient(circle at 70% 20%, #3A1052 0%, #1B0230 55%, #0E0118 100%)',
-        color: '#F7E6EE',
+        padding: 80,
+        background: '#FFFFFF',
+        color: '#1D1D1F',
       }}
     >
-      <div style={{ display: 'flex', fontSize: 26, letterSpacing: 8, color: '#C574B0' }}>PORTFOLIO</div>
+      <div style={{ display: 'flex', fontSize: 26, color: '#6E6E73' }}>Software Developer & Digital Designer</div>
       <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <div style={{ display: 'flex', fontSize: 104, fontWeight: 700, lineHeight: 1, letterSpacing: -2 }}>{site.name}</div>
-        <div style={{ display: 'flex', marginTop: 28, fontSize: 34, color: '#D3AEC8' }}>
-          Software Development Lead · Full-Stack Developer · Digital Designer
+        <div style={{ display: 'flex', fontSize: 112, fontWeight: 700, lineHeight: 1, letterSpacing: -5 }}>Beatrice Capule.</div>
+        <div style={{ display: 'flex', marginTop: 18, fontSize: 56, fontWeight: 700, letterSpacing: -2, color: '#86868B' }}>
+          Building digital experiences with purpose.
         </div>
       </div>
-      <div style={{ display: 'flex', fontSize: 26, color: '#B889B0' }}>Somewhere between code and constellations</div>
+      <div style={{ display: 'flex', fontSize: 24, color: '#6E6E73' }}>Portfolio · Philippines</div>
     </div>,
     size,
   );
