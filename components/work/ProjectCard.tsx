@@ -38,7 +38,7 @@ export function ProjectCard({
   priority?: boolean;
 }) {
   return (
-    <Link href={`/work/${p.slug}`} className="group block" data-reveal style={{ ['--i' as string]: i % 3 }}>
+    <Link href={`/work/${p.slug}`} className="group block" data-reveal="card" style={{ ['--i' as string]: i % 3 }}>
       <TiltMedia className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius)] bg-panel">
         {p.thumbnailUrl ? (
           <ViewTransition name={`cover-${p.slug}`}>

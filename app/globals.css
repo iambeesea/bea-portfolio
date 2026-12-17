@@ -1113,3 +1113,190 @@
     opacity: 1;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Project pages                                                         */
+/* ------------------------------------------------------------------ */
+
+/* Title words rise from behind their line and turn upright, one after another. */
+[data-load='words'] .line {
+  display: block;
+}
+[data-load='words'] .word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  vertical-align: top;
+}
+[data-load='words'] .word > span {
+  display: inline-block;
+  transform-origin: 0 100%;
+  animation: word-in 1000ms var(--ease) both;
+  animation-delay: calc(120ms + var(--w, 0) * 70ms);
+}
+@keyframes word-in {
+  from {
+    transform: translate3d(0, 105%, 0) rotate(6deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* The page header drifts up as it scrolls away; the cover opens to full width as it arrives. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-exit {
+      animation: hero-exit linear both;
+      animation-timeline: view();
+      animation-range: exit 10% exit 100%;
+    }
+    .cover-expand {
+      animation: cover-expand linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes hero-exit {
+  to {
+    transform: translate3d(0, -70px, 0);
+    opacity: 0.25;
+  }
+}
+@keyframes cover-expand {
+  from {
+    clip-path: inset(0 5% round 40px);
+    transform: scale(0.97);
+  }
+  to {
+    clip-path: inset(0 0 round 22px);
+    transform: none;
+  }
+}
+/* One soft light sweep across the cover after it loads. */
+.cover-expand::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+  transform: translate3d(-120%, 0, 0);
+  animation: cover-sweep 1600ms var(--ease) 700ms both;
+}
+@keyframes cover-sweep {
+  to {
+    transform: translate3d(120%, 0, 0);
+  }
+}
+
+/* Feature pictures swing in from a 3D angle, alternating sides. */
+.js [data-reveal='swing'] {
+  opacity: 0;
+  transform: perspective(1400px) rotateY(calc(var(--dir, 1) * 16deg)) translate3d(calc(var(--dir, 1) * 48px), 24px, 0) scale(0.94);
+  transform-origin: calc(50% - var(--dir, 1) * 50%) 50%;
+  transition:
+    opacity 900ms var(--ease),
+    transform 1300ms var(--ease);
+}
+.js [data-reveal='swing'].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Text blocks come into focus. */
+.js [data-reveal='blur'] {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 800ms var(--ease),
+    filter 900ms var(--ease),
+    transform 900ms var(--ease);
+}
+.js [data-reveal='blur'].is-in {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+/* Cards rise with a slight turn, in a staggered wave. */
+.js [data-reveal='card'] {
+  opacity: 0;
+  transform: translate3d(0, 48px, 0) rotate(1.5deg);
+  transform-origin: 0 100%;
+  transition:
+    opacity 800ms var(--ease),
+    transform 1100ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.js [data-reveal='card'].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Story outline: a bar marks the section being read. */
+.story-outline {
+  border-left: 1px solid var(--line);
+}
+.story-link {
+  position: relative;
+  padding-left: 16px;
+  margin-left: -1px;
+}
+.story-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 2px;
+  height: 0;
+  background: var(--ink);
+  transform: translateY(-50%);
+  transition: height 400ms var(--ease);
+}
+.story-link[aria-current='true']::before {
+  height: 22px;
+}
+
+/* Next project: its cover tilts up into view on hover (always shown on touch screens). */
+@media (hover: hover) {
+  .next-peek {
+    opacity: 0;
+    transform: translate3d(40px, 30px, 0) rotate(4deg) scale(0.92);
+    clip-path: inset(18% 18% round 22px);
+    transition:
+      opacity 500ms var(--ease),
+      transform 900ms var(--ease),
+      clip-path 900ms var(--ease);
+  }
+  .group:hover .next-peek,
+  .group:focus-visible .next-peek {
+    opacity: 1;
+    transform: rotate(-1.5deg);
+    clip-path: inset(0 0 round 22px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-load='words'] .word > span,
+  .cover-expand::after {
+    animation: none;
+  }
+  .cover-expand::after {
+    display: none;
+  }
+  .js [data-reveal='swing'],
+  .js [data-reveal='blur'],
+  .js [data-reveal='card'] {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+  .next-peek {
+    transition: none;
+  }
+}

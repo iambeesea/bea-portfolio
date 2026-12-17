@@ -37,7 +37,10 @@ export default async function WorkIndexPage() {
             hiring for.
           </p>
         </header>
-        <section aria-label="Projects" className="container-wide pb-[clamp(88px,12vw,168px)]">
+        <section aria-labelledby="projects-heading" className="container-wide pb-[clamp(88px,12vw,168px)]">
+          <h2 id="projects-heading" className="sr-only">
+            Projects
+          </h2>
           <WorkFilter projects={projects} filters={filters} />
         </section>
       </main>

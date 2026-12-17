@@ -9,6 +9,7 @@ import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteNav } from '@/components/site/SiteNav';
 import { VideoGallery } from '@/components/video/VideoGallery';
 import { CategoryView } from '@/components/work/CategoryView';
+import { StoryOutline } from '@/components/work/StoryOutline';
 import { StatusPill } from '@/components/work/ProjectCard';
 import { getPortfolioContent } from '@/lib/content';
 import { categories, categoriesOf, categoryBySlug, phoneFeatures, statusOf, videoBriefs, videosFor } from '@/lib/work';
@@ -111,7 +112,7 @@ async function ProjectPage({ slug }: { slug: string }) {
       <SiteNav />
       <main id="top" className="page-in">
         {/* Header */}
-        <header className="container-wide pt-[calc(var(--nav-h)+clamp(48px,8vw,112px))]">
+        <header className="hero-exit container-wide pt-[calc(var(--nav-h)+clamp(48px,8vw,112px))]">
           <Link
             href={collections[0] ? `/work/${collections[0].slug}` : '/work'}
             className="group inline-flex min-h-11 items-center gap-2 text-[15px] text-muted transition-colors hover:text-ink"
@@ -127,7 +128,7 @@ async function ProjectPage({ slug }: { slug: string }) {
             </p>
             <StatusPill status={status} />
           </div>
-          <MaskText as="h1" lines={[p.name]} className="m-0 mt-3 text-display text-ink" delay={1} load />
+          <MaskText as="h1" lines={[p.name]} className="m-0 mt-3 text-display text-ink" delay={1} load words />
           <p data-load className="m-0 mt-8 max-w-[44ch] text-lede text-body" style={{ ['--i' as string]: 2 }}>
             {p.description}
           </p>
@@ -188,10 +189,7 @@ async function ProjectPage({ slug }: { slug: string }) {
         {/* Lead picture */}
         {p.thumbnailUrl ? (
           <div className="container-wide mt-[clamp(48px,7vw,96px)]">
-            <div
-              data-reveal="image"
-              className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] bg-panel sm:aspect-[16/10]"
-            >
+            <div className="cover-expand relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] bg-panel sm:aspect-[16/10]">
               <ViewTransition name={`cover-${p.slug}`}>
                 <Media src={p.thumbnailUrl} alt={`${p.name}, cover`} priority sizes="(max-width: 1440px) 94vw, 1440px" />
               </ViewTransition>
@@ -201,17 +199,8 @@ async function ProjectPage({ slug }: { slug: string }) {
 
         {/* Story */}
         {story.length ? (
-          <section aria-label="About the project" className="container-site section-y">
-            <div className="grid gap-[clamp(40px,6vw,72px)]">
-              {story.map((s) => (
-                <div key={s.key} className="grid gap-4 md:grid-cols-12" data-reveal>
-                  <h2 className="m-0 text-[15px] font-semibold text-muted md:col-span-4">{s.label}</h2>
-                  <p className="m-0 text-[clamp(19px,1.6vw,23px)] leading-[1.5] tracking-[-0.015em] text-ink md:col-span-8">
-                    {p[s.key] as string}
-                  </p>
-                </div>
-              ))}
-            </div>
+          <section aria-label="About the project" className="container-wide section-y">
+            <StoryOutline sections={story.map((st) => ({ id: `story-${st.key}`, label: st.label, text: p[st.key] as string }))} />
           </section>
         ) : null}
 
@@ -271,7 +260,8 @@ async function ProjectPage({ slug }: { slug: string }) {
                       ) : null}
                       {img ? (
                         <div
-                          data-reveal="image"
+                          data-reveal="swing"
+                          style={{ ['--dir' as string]: flip ? -1 : 1 }}
                           className={`relative overflow-hidden rounded-[var(--radius-lg)] bg-panel md:col-span-7 ${isVideo(img) ? 'mx-auto aspect-[9/16] w-full max-w-[360px]' : 'aspect-[16/10]'} ${flip ? 'md:order-2' : ''}`}
                         >
                           <Media src={img} alt={`${p.name}: ${text.split(':')[0]}`} sizes="(max-width: 768px) 94vw, 58vw" />
@@ -295,16 +285,29 @@ async function ProjectPage({ slug }: { slug: string }) {
 
         {/* Next project */}
         {next && next.slug !== p.slug ? (
-          <section aria-label="Next project" className="bg-panel">
-            <Link href={`/work/${next.slug}`} className="group container-wide block py-[clamp(72px,10vw,140px)]">
-              <p className="m-0 text-[15px] text-muted">Next project</p>
-              <p className="m-0 mt-3 flex items-baseline gap-4 text-headline text-ink transition-colors duration-300 group-hover:text-accent-ink">
-                {next.name}
-                <span aria-hidden="true" className="arrow text-[0.6em]">
-                  →
-                </span>
-              </p>
-              <p className="m-0 mt-3 text-[17px] text-muted">{[next.tag, next.year].filter(Boolean).join(' · ')}</p>
+          <section aria-label="Next project" className="next-project overflow-x-clip bg-panel">
+            <Link
+              href={`/work/${next.slug}`}
+              className="group container-wide relative grid items-center gap-8 py-[clamp(72px,10vw,140px)] md:grid-cols-12"
+            >
+              <div className="relative z-10 md:col-span-7">
+                <p className="m-0 text-[15px] text-muted">Next project</p>
+                <p className="m-0 mt-3 flex items-baseline gap-4 text-headline text-ink transition-colors duration-300 group-hover:text-accent-ink">
+                  {next.name}
+                  <span aria-hidden="true" className="arrow text-[0.6em]">
+                    →
+                  </span>
+                </p>
+                <p className="m-0 mt-3 text-[17px] text-muted">{[next.tag, next.year].filter(Boolean).join(' · ')}</p>
+              </div>
+              {next.thumbnailUrl ? (
+                <div
+                  aria-hidden="true"
+                  className="next-peek relative aspect-[16/10] overflow-hidden rounded-[var(--radius-lg)] bg-line md:col-span-5"
+                >
+                  <Media src={next.thumbnailUrl} alt="" sizes="(max-width: 768px) 92vw, 40vw" />
+                </div>
+              ) : null}
             </Link>
           </section>
         ) : null}
