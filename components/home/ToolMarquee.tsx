@@ -32,7 +32,7 @@ export function ToolMarquee() {
       className="m-0 flex shrink-0 list-none items-center gap-[clamp(28px,4vw,56px)] p-0 pr-[clamp(28px,4vw,56px)]"
     >
       {TOOLS.map((t) => (
-        <li key={t} className="text-[clamp(17px,1.6vw,22px)] font-semibold tracking-[-0.02em] whitespace-nowrap text-[#86868b]">
+        <li key={t} className="text-[clamp(17px,1.6vw,22px)] font-semibold tracking-[-0.02em] whitespace-nowrap text-muted">
           {t}
         </li>
       ))}
