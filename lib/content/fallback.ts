@@ -158,20 +158,24 @@ export const fallbackContent: PortfolioContent = {
       stack: ['TypeScript', 'Hono', 'Cloudflare Workers', 'Cloudflare D1', 'Vitest', 'Claude API', 'GoHighLevel API', 'Stripe', 'DocuSign'],
       features: [
         'Blog publishing to every client site: write a post once, with Claude drafting on request, send it through review, then publish it to each selected client’s website, tracked company by company as pending, processing, published or failed, so one failure can be retried without touching the rest.',
-        'Every client connected: each company carries its users, posts and queue, and connects to its website by webhook, deploy hook or a commit straight to its own Git repository.',
-        'Business intelligence and ads reporting: client performance, ads reporting across Google, Meta, Microsoft Advertising, Apple Maps and TikTok, revenue attribution from leads to revenue, and alerts within minutes when an ad account or campaign changes.',
         'CRM and leads: companies, contacts and opportunities with a sales pipeline, and a leads workspace where ad leads are qualified as MQLs and turned into CRM contacts.',
         'Account management: every client account with its services, team, budgets and parent and child accounts, and an activity log filled by Gmail and calendar sync.',
         'Accounts receivable and finance: quotes, agreements sent for signature through DocuSign, Stripe payments, renewals, churn, referral credits, rebilled CRM usage, and a financial overview of recurring revenue and cash by category.',
         'Billing alerts: payment-failure monitoring across Stripe, Meta, Google and billing email, with banners, billing holds and one notice per person.',
         'Onboarding, projects, tasks and support: a client tracker with milestones, projects and tasks with workload and board views, task estimates suggested by Claude for a person to review, and support tickets.',
+        'Every client connected: each company carries its users, posts and queue, and connects to its website by webhook, deploy hook or a commit straight to its own Git repository.',
+        'Business intelligence and ads reporting: client performance, ads reporting across Google, Meta, Microsoft Advertising, Apple Maps and TikTok, revenue attribution from leads to revenue, and alerts within minutes when an ad account or campaign changes.',
         'Referral program: referrers, submissions and booked referrals, with credits applied to the client’s account.',
       ],
       showFeatures: true,
       featureImages: [
-        '/images/projects/ops-platform-queue.webp',
-        '/images/projects/ops-platform-companies.webp',
-        '/images/projects/ops-platform-ads.webp',
+        '/images/projects/cc-queue.webp',
+        '/images/projects/cc-opportunities.webp',
+        '/images/projects/cc-accounts.webp',
+        '/images/projects/cc-receivables.webp',
+        '/images/projects/cc-billing.webp',
+        '/images/projects/cc-tasks.webp',
+        '/images/projects/cc-posts.webp',
       ],
       overview:
         'The internal command center for a US marketing agency, used by its team every day. It started as a content hub for publishing one blog post to every client’s website and has grown into the system the agency runs on: CRM and leads, account management, receivables and billing, onboarding, projects and tasks, support, business intelligence and ads reporting, and referrals. Each client’s data is kept separate, and every change is recorded in an audit log.',
@@ -183,7 +187,7 @@ export const fallbackContent: PortfolioContent = {
         'One platform on Cloudflare Workers and a D1 database that reads from and writes to GoHighLevel, Stripe, DocuSign, Gmail, Google Calendar, Google Sheets and the ad platforms, so each screen shows live figures and says where a number came from or when data is missing.',
       process:
         'Built in small, reviewed pull requests with tests alongside: more than 480 commits, 111 database migrations and 187 test files so far, with Vitest running the real migrations against a local database.',
-      thumbnailUrl: '/images/projects/ops-platform.webp',
+      thumbnailUrl: '/images/projects/cc-cover.webp',
     },
     {
       slug: 'seeklab-crm',

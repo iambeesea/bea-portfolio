@@ -76,7 +76,7 @@ export const categories: Category[] = [
     slug: 'ai-videos',
     label: 'AI Video',
     eyebrow: 'AI video',
-    title: ['AI-powered', 'storytelling.'],
+    title: ['AI-powered', '*storytelling.*'],
     lede: 'Product films made with AI image, video and voice tools, alongside short-form edits for social media. Every video here is real client work.',
     seoTitle: 'AI Video Portfolio — AI Product Films & Short-Form Video',
     seoDescription:
