@@ -136,14 +136,14 @@ async function ProjectPage({ slug }: { slug: string }) {
           <div className="mt-12 grid gap-8 border-t border-line pt-8 md:grid-cols-12">
             <dl className="m-0 grid grid-cols-2 gap-x-8 gap-y-6 md:col-span-8 md:grid-cols-4">
               {facts.map((f, i) => (
-                <div key={f.label} data-reveal="fade" style={{ ['--i' as string]: 3 + i }}>
+                <div key={f.label} data-load="fade" style={{ ['--i' as string]: 3 + i }}>
                   <dt className="text-[13px] font-semibold text-muted">{f.label}</dt>
                   <dd className="m-0 mt-1.5 text-[15px] leading-snug text-ink">{f.value}</dd>
                 </div>
               ))}
             </dl>
             <div
-              data-reveal="fade"
+              data-load="fade"
               className="flex flex-wrap items-start gap-3 md:col-span-4 md:justify-end"
               style={{ ['--i' as string]: 7 }}
             >
@@ -168,13 +168,13 @@ async function ProjectPage({ slug }: { slug: string }) {
             </div>
           </div>
           {p.stack.length ? (
-            <p data-reveal="fade" className="m-0 mt-6 text-[15px] text-muted">
+            <p data-load="fade" className="m-0 mt-6 text-[15px] text-muted">
               <span className="font-semibold text-ink">{films.some((f) => f.ai) ? 'Made with ' : 'Built with '}</span>
               {p.stack.join(', ')}
             </p>
           ) : null}
           {collections.length ? (
-            <ul data-reveal="fade" className="m-0 mt-5 flex list-none flex-wrap gap-2 p-0" aria-label="Collections">
+            <ul data-load="fade" className="m-0 mt-5 flex list-none flex-wrap gap-2 p-0" aria-label="Collections">
               {collections.map((c) => (
                 <li key={c.slug}>
                   <Link href={`/work/${c.slug}`} className="chip">
