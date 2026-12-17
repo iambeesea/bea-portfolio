@@ -118,7 +118,6 @@ const STATUS: Record<string, Status> = {
   sinag: 'Live',
   'ics-alumni': 'Live',
   'operations-platform': 'In use',
-  courtmate: 'In development',
   'euro-link-shopify': 'Pre-launch',
   'euro-link-crm': 'Pre-launch',
 };

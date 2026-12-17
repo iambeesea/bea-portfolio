@@ -27,7 +27,11 @@ export function Hero({ currentRole }: Props) {
           style={{ ['--i' as string]: 3 }}
         >
           <RoleRotator
-            lines={['Software Developer · AI Automation · Digital Creative', 'Shopify Developer · DTC Funnels · Tech Operations']}
+            lines={[
+              'Software Developer · AI Automation · Digital Creative',
+              'AI Developer · Internal Tools · LLM Features',
+              'Shopify Developer · DTC Funnels · Tech Operations',
+            ]}
           />
         </p>
 

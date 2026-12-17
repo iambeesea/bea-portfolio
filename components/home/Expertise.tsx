@@ -7,6 +7,18 @@ import { technologies } from '@/lib/content/technologies';
  */
 const CAPABILITIES: { title: string; line: string; items: string[] }[] = [
   {
+    title: 'AI features & internal tools',
+    line: 'AI built on a team’s real data, with a person reviewing the output and every figure traceable to its source.',
+    items: [
+      'Claude API features',
+      'AI drafts with human review',
+      'AI on CRM and ads data',
+      'Internal platforms and dashboards',
+      'Source-labelled reporting',
+      'RAG and prompt engineering',
+    ],
+  },
+  {
     title: 'AI-first software development',
     line: 'I build with Claude Code and keep the engineering discipline: typed code, tests, reviews and acceptance audits before release.',
     items: [

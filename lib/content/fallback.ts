@@ -73,7 +73,7 @@ export const fallbackContent: PortfolioContent = {
       name: 'CourtMate',
       tag: 'Sports platform',
       role: 'Full-Stack Developer',
-      year: '2026 – Present',
+      year: '2026',
       org: '',
       tags: ['Sports platform', 'Full-Stack Developer'],
       ar: '16 / 10',
@@ -93,7 +93,7 @@ export const fallbackContent: PortfolioContent = {
       ],
       overview:
         'A mobile-first sports platform for the Philippines where players discover open plays, reserve courts and other venues, join sessions and live queues, play with their communities, and keep a record for every sport they play. It covers 30 sports, each with its own formats and rules, prevents double bookings at the database level, and gives venue operators a dashboard for spaces, hours, prices and booking requests. Player records are computed from recorded results and can be shared as Instagram Story cards.',
-      roleDetail: 'Designing and building the platform as its full-stack developer.',
+      roleDetail: 'Designed and built the platform end to end as its full-stack developer.',
       thumbnailUrl: '/images/projects/courtmate.webp',
     },
     {

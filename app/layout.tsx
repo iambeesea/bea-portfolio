@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   keywords: [
     'Beatrice Capule',
     'AI-first software developer',
+    'AI developer',
+    'internal tools developer',
     'AI automation specialist',
     'Shopify developer',
     'DTC funnels',
