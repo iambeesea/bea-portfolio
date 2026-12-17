@@ -979,13 +979,35 @@
   filter: blur(30px);
 }
 
-/* Spotlight steps: the current one is full strength, the rest recede. */
+/* Spotlight steps: text stays at full contrast; an accent bar marks the current one. */
 .app-step {
-  opacity: 0.32;
-  transition: opacity 500ms var(--ease);
+  position: relative;
+  padding-left: 28px;
 }
-.app-step.is-active {
-  opacity: 1;
+.app-step::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 0;
+  border-radius: 3px;
+  background: var(--accent);
+  transform: translateY(-50%);
+  transition: height 600ms var(--ease);
+}
+.app-step::after {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+  z-index: -1;
+}
+.app-step.is-active::before {
+  height: 160px;
 }
 
 /* A phone that rises and settles as it scrolls in. */
@@ -1080,6 +1102,7 @@
 @media (prefers-reduced-motion: reduce) {
   .phone-shot,
   .app-step,
+  .app-step::before,
   .js [data-reveal='phone'],
   .tilt,
   .tilt-pill {
