@@ -431,7 +431,7 @@ export const fallbackContent: PortfolioContent = {
         'Product-led homepage: the LVTOPSUN G4 front and centre with two clear paths, shop the G4 or make a trade enquiry, and its headline specs (16.07 kWh, 8,000 cycles at 90% depth of discharge and a 10-year warranty) right below.',
         'The product, explained simply: why the G4 (with or without solar, cheaper electricity later, UK support) and how it works in three steps: charge, store and use.',
         'Shop by category: battery storage, solar equipment and EV chargers, each with its own collection.',
-        'Built for phones: the specs, product story and categories stack into one easy scroll on a phone.',
+        'Built for phones: the specs, product story and categories stack in a single, easy scroll on a phone.',
         'A trade path for installers, retailers and businesses: a trade enquiry page, a freephone number in the announcement bar, and About and Contact pages on the UK distribution.',
       ],
       showFeatures: true,
