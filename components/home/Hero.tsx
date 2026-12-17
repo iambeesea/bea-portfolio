@@ -1,3 +1,4 @@
+import { RoleRotator } from '@/components/home/RoleRotator';
 import { MaskText } from '@/components/site/MaskText';
 import { site } from '@/lib/site';
 
@@ -25,7 +26,9 @@ export function Hero({ currentRole }: Props) {
           className="m-0 mt-6 text-[clamp(19px,2vw,26px)] leading-snug font-semibold tracking-[-0.02em] text-muted"
           style={{ ['--i' as string]: 3 }}
         >
-          Software Developer <span aria-hidden="true">·</span> AI Automation <span aria-hidden="true">·</span> Digital Creative
+          <RoleRotator
+            lines={['Software Developer · AI Automation · Digital Creative', 'Shopify Developer · DTC Funnels · Tech Operations']}
+          />
         </p>
 
         <div className="mt-[clamp(48px,7vw,96px)] grid gap-10 lg:grid-cols-12 lg:items-end">
@@ -68,7 +71,7 @@ export function Hero({ currentRole }: Props) {
                 <dd className="m-0">
                   <span className="text-ink">Based in the Philippines</span>
                   <br />
-                  {site.availability || 'Remote-ready'}
+                  {site.availability ? `${site.availability} · Remote` : 'Remote-ready'}
                 </dd>
               </div>
             </dl>

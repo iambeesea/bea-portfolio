@@ -10,7 +10,7 @@ import type { Project } from '@/types/content';
  * or the files in /public. Do not add tools, outcomes or statuses that aren't.
  */
 
-export type CategorySlug = 'websites' | 'applications' | 'automation' | 'ai-videos' | 'design';
+export type CategorySlug = 'websites' | 'ecommerce' | 'applications' | 'automation' | 'ai-videos' | 'design';
 
 export type Category = {
   slug: CategorySlug;
@@ -39,6 +39,17 @@ export const categories: Category[] = [
     projects: ['client-websites'],
   },
   {
+    slug: 'ecommerce',
+    label: 'Shopify & DTC',
+    eyebrow: 'Shopify, DTC & tech operations',
+    title: ['Stores that sell,', 'and the *systems* behind them.'],
+    lede: 'A Shopify store for a UK battery brand, the product films that promote it, and the lead funnels and sales CRM that follow up, plus seasonal collections and offers for an online store.',
+    seoTitle: 'Shopify Developer — DTC Stores, Funnels & Tech Operations',
+    seoDescription:
+      'Shopify and direct-to-consumer work by Beatrice Capule: a Shopify store build, product films for social, lead funnels connected to GoHighLevel and a custom sales CRM.',
+    projects: ['euro-link-shopify', 'euro-link-industrial', 'euro-link-crm', 'client-websites'],
+  },
+  {
     slug: 'applications',
     label: 'Software & Apps',
     eyebrow: 'Software & applications',
@@ -50,11 +61,13 @@ export const categories: Category[] = [
     projects: [
       'operations-platform',
       'seeklab-crm',
+      'euro-link-crm',
       'sinag',
       'field-sales-app',
       'courtmate',
       'center-management-app',
       'ics-alumni',
+      'kintab-car-wash',
       'farm-to-table',
       'lolcode',
       'tidy-teens',
@@ -70,7 +83,7 @@ export const categories: Category[] = [
     seoTitle: 'AI Automation & Workflow Development — GoHighLevel, APIs, AI Agents',
     seoDescription:
       'Business automation by Beatrice Capule: automated ads reporting, real-time alerts, Gmail and calendar sync, GoHighLevel workflows, webhooks and AI chat agents.',
-    projects: ['operations-platform', 'seeklab-crm', 'trey-social-media', 'client-websites'],
+    projects: ['operations-platform', 'seeklab-crm', 'euro-link-crm', 'trey-social-media', 'client-websites'],
   },
   {
     slug: 'ai-videos',
@@ -106,6 +119,8 @@ const STATUS: Record<string, Status> = {
   'ics-alumni': 'Live',
   'operations-platform': 'In use',
   courtmate: 'In development',
+  'euro-link-shopify': 'Pre-launch',
+  'euro-link-crm': 'Pre-launch',
 };
 
 export const statusOf = (slug: string): Status | undefined => STATUS[slug];
@@ -449,6 +464,8 @@ export const appSteps = [
 
 /** Projects whose feature rows show phone screens in an iPhone frame instead of a wide picture. */
 export const phoneFeatures: Record<string, string[]> = {
+  'euro-link-shopify': ['', '', '', '/images/projects/shop-m-specs.webp'],
+  'kintab-car-wash': ['/images/projects/kintab-m-services.webp'],
   'field-sales-app': [
     '/images/projects/app-standings.webp',
     '/images/projects/app-map.webp',

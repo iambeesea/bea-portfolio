@@ -54,7 +54,19 @@ const CAPABILITIES: { title: string; line: string; items: string[] }[] = [
       'Cloudflare Workers and D1',
       'Expo and React Native',
       'Technical SEO and performance',
-      'Shopify store setup',
+    ],
+  },
+  {
+    title: 'Shopify, DTC & tech operations',
+    line: 'Online stores and the operations behind them: the storefront, the funnel that brings customers in, and the CRM that follows up.',
+    items: [
+      'Shopify store builds',
+      'Liquid theme customisation',
+      'Collections and navigation',
+      'Seasonal collections and offers',
+      'Lead funnels into GoHighLevel',
+      'Custom sales CRM',
+      'Product films for social',
     ],
   },
   {

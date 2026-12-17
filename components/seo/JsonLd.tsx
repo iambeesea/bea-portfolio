@@ -25,6 +25,7 @@ export function JsonLd({ projects }: { projects: Project[] }) {
       'Business process automation',
       'CRM development',
       'GoHighLevel',
+      'Shopify',
       'AI video production',
       'UI/UX design',
     ],

@@ -233,6 +233,43 @@ export const fallbackContent: PortfolioContent = {
       thumbnailUrl: '/images/projects/seeklab-crm.webp',
     },
     {
+      slug: 'euro-link-crm',
+      name: 'Euro Link Sales CRM',
+      tag: 'CRM',
+      role: 'Full-Stack Developer',
+      year: '2026',
+      org: 'Euro Link Industrial',
+      tags: ['CRM', 'Full-Stack Developer'],
+      ar: '16 / 10',
+      description:
+        'A sales CRM for Euro Link Industrial that replaces a third-party system: leads, prospects and accounts, call outcomes and cooldowns, Do Not Contact, first-contact SLAs and fair lead distribution, in accounts the business owns.',
+      stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn/ui', 'Postgres', 'Drizzle ORM', 'Supabase', 'Vitest'],
+      features: [
+        'Sales workspace: a call queue that puts overdue first contacts first, then follow-ups due, then leads never attempted, with the call logged and its outcome recorded on the same screen.',
+        'Leads, prospects and accounts: each record moves through its own stages, from Not Contacted to Converted and from Qualified to Won, with every conversion kept for reporting.',
+        'Rules enforced on the server: call outcomes set the lead status and start 90- or 180-day cooldowns, Do Not Contact blocks calls and emails, and first-contact SLAs flag overdue leads.',
+        'Management dashboard: pipeline, SLA and sales activity for the whole team, plus advisor performance, working time, imports and fair lead distribution.',
+        'Records with the full story: details, contacts, follow-ups, an activity timeline and internal notes on every lead and prospect.',
+      ],
+      showFeatures: true,
+      featureImages: [
+        '/images/projects/crm-workspace.webp',
+        '/images/projects/crm-leads.webp',
+        '/images/projects/crm-lead.webp',
+        '/images/projects/crm-management.webp',
+        '/images/projects/crm-prospect.webp',
+      ],
+      overview:
+        'A sales CRM owned and operated by Euro Link Industrial. It replaces the CRM the business used before, which a third party built and hosted, keeps the same workflow (lead, prospect, account, call outcomes, cooldowns and lead distribution) and runs entirely in accounts the business owns, with a migration path for the existing records.',
+      roleDetail:
+        'Designed and built the CRM end to end: the data model, business rules, screens, permissions, tests and the migration from the old system.',
+      solution:
+        'Every mutation re-checks the session and permission on the server, advisors can only change records they own, and an append-only audit log written by database triggers records every change. Sign-in is rate-limited and supports two-step verification.',
+      process:
+        'The business rules (SLAs, outcome effects, cooldowns and fair distribution) are unit tested against an in-memory Postgres database.',
+      thumbnailUrl: '/images/projects/crm-cover.webp',
+    },
+    {
       slug: 'ics-alumni',
       name: 'IsKonek',
       tag: 'Alumni relations system',
@@ -248,6 +285,39 @@ export const fallbackContent: PortfolioContent = {
         'A React and Supabase platform with alumni profiles, search, job postings, RSVP events, donations, newsletters, engagement reporting, and role-based access for alumni and administrators.',
       liveUrl: 'https://iskonek.vercel.app/',
       thumbnailUrl: '/images/projects/iskonek.webp',
+    },
+    {
+      slug: 'kintab-car-wash',
+      name: 'KINTAB Car Care',
+      tag: 'Booking platform',
+      role: 'Full-Stack Developer',
+      year: '2026',
+      org: '',
+      tags: ['Booking platform', 'Full-Stack Developer'],
+      ar: '16 / 10',
+      description:
+        'A booking, queue and loyalty platform for a car wash: customers book a bay and time, follow their wash live and collect stamps, while staff run walk-ins, bays, wash stages and revenue reports.',
+      stack: ['Next.js', 'TypeScript', 'Express', 'MongoDB Atlas', 'Vercel', 'Render', 'Google Identity Services'],
+      features: [
+        'Three washes, clear prices: Express Wash, Signature Shine and Ultimate Detail, each with what it includes and how long it takes.',
+        'Book ahead, skip the line: pick a bay and time, see live queue availability, arrive and relax, and follow the wash through each stage.',
+        'Loyalty without a paper card: every completed wash earns a digital stamp, seven washes earn the eighth free, and stamps are stored securely to prevent duplicates.',
+        'Customer and staff portals: email and password sign-in with hashed passwords and seven-day sessions, plus Google sign-in.',
+        'Operations for staff: walk-in intake, bay assignment, wash-stage tracking, capacity controls and duplicate-booking protection, an audit trail of status changes, and weekly, monthly and yearly revenue reports.',
+      ],
+      showFeatures: true,
+      featureImages: [
+        '/images/projects/kintab-services.webp',
+        '/images/projects/kintab-steps.webp',
+        '/images/projects/kintab-rewards.webp',
+        '/images/projects/kintab-signin.webp',
+      ],
+      overview:
+        'KINTAB is a full-stack booking, queue, loyalty and operations platform for a car-wash business. Customers book ahead, skip the line and collect loyalty stamps from their phone; staff take walk-ins, assign bays, track each wash and see revenue by week, month and year.',
+      roleDetail:
+        'Designed and built the platform end to end: the customer site and portals, the Express API, the data model and the deployment setup.',
+      githubUrl: 'https://github.com/iambeesea/carwash-web-app',
+      thumbnailUrl: '/images/projects/kintab-cover.webp',
     },
     {
       slug: 'farm-to-table',
@@ -344,6 +414,33 @@ export const fallbackContent: PortfolioContent = {
         'A set of 9:16 reels made to promote the LVTOPSUN G4 home battery for Euro Link Industrial’s social media. Each reel is 28 to 38 seconds, with a voice-over, on-screen captions and the Euro Link and LVTOPSUN logos. I used the manufacturer’s own product renders so every label and port on the battery stays accurate, and made the scenes around them with AI image and video tools plus motion graphics.',
       roleDetail: 'Planned the shots, wrote the scripts, produced the scenes, voice-over and captions, and edited the final reels.',
       thumbnailUrl: '/images/projects/eurolink-industrial.webp',
+    },
+    {
+      slug: 'euro-link-shopify',
+      name: 'Euro Link Shopify Store',
+      tag: 'Shopify store',
+      role: 'Shopify Developer',
+      year: '2026',
+      org: 'Euro Link Industrial',
+      tags: ['Shopify store', 'Shopify Developer'],
+      ar: '16 / 10',
+      description:
+        'A Shopify store for Euro Link Industrial, the UK distributor of LVTOPSUN home batteries: a product-led homepage, shop-by-category collections and a trade path for installers and businesses, ready to open.',
+      stack: ['Shopify', 'Liquid', 'CSS', 'JavaScript'],
+      features: [
+        'Product-led homepage: the LVTOPSUN G4 front and centre with two clear paths, shop the G4 or make a trade enquiry, and its headline specs (16.07 kWh, 8,000 cycles at 90% depth of discharge and a 10-year warranty) right below.',
+        'The product, explained simply: why the G4 (with or without solar, cheaper electricity later, UK support) and how it works in three steps: charge, store and use.',
+        'Shop by category: battery storage, solar equipment and EV chargers, each with its own collection.',
+        'Built for phones: the specs, product story and categories stack into one easy scroll on a phone.',
+        'A trade path for installers, retailers and businesses: a trade enquiry page, a freephone number in the announcement bar, and About and Contact pages on the UK distribution.',
+      ],
+      showFeatures: true,
+      featureImages: ['/images/projects/shop-hero.webp', '/images/projects/shop-how.webp', '/images/projects/shop-category.webp'],
+      overview:
+        'A Shopify store for Euro Link Industrial, a Leeds-based business that supplies and supports LVTOPSUN battery storage across the UK. The storefront is built and password-protected until launch: the homepage, collections, navigation and the About, Contact and Trade Enquiries pages are in place ahead of the product catalogue going live.',
+      roleDetail:
+        'Built the Shopify store: theme customisation, homepage sections, collections, navigation and pages, and the trade enquiry path.',
+      thumbnailUrl: '/images/projects/shop-cover.webp',
     },
     {
       slug: 'trey-coffee-menu',
