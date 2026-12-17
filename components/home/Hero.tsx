@@ -15,7 +15,7 @@ export function Hero({ currentRole }: Props) {
         <MaskText
           as="h1"
           id="hero-title"
-          lines={['Where technology', 'meets creativity.']}
+          lines={['Where technology', 'meets *creativity.*']}
           className="m-0 mt-5 text-display text-ink"
           delay={1}
           load

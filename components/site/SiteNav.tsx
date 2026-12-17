@@ -34,6 +34,10 @@ export function SiteNav({ dark = false }: { dark?: boolean }) {
   const [active, setActive] = useState<LinkId>('top');
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const [pill, setPill] = useState({ left: 0, width: 0 });
+  // True while a dark section (marked data-nav-dark) is under the bar.
+  const [overDark, setOverDark] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -55,6 +59,41 @@ export function SiteNav({ dark = false }: { dark?: boolean }) {
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
   }, [onHome]);
+
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-dark]'));
+    if (!sections.length) return;
+    const under = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) under.add(e.target);
+          else under.delete(e.target);
+        }
+        setOverDark(under.size > 0);
+      },
+      { rootMargin: '0px 0px -94% 0px' },
+    );
+    sections.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  // The highlight slides to the current link, and follows it if the layout changes.
+  const currentId = LINKS.find((l) =>
+    onHome ? active === l.id && l.id !== 'top' : l.href !== '/' && !l.href.startsWith('/#') && pathname.startsWith(l.href),
+  )?.id;
+  useEffect(() => {
+    const ul = list.current;
+    if (!ul) return;
+    const place = () => {
+      const el = currentId ? ul.querySelector<HTMLElement>(`[data-nav="${currentId}"]`) : null;
+      setPill(el ? { left: el.offsetLeft, width: el.offsetWidth } : { left: 0, width: 0 });
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(ul);
+    return () => ro.disconnect();
+  }, [currentId]);
 
   // The mobile menu closes on Escape, and each of its links closes it when chosen.
   useEffect(() => {
@@ -78,20 +117,27 @@ export function SiteNav({ dark = false }: { dark?: boolean }) {
   const isCurrent = (l: (typeof LINKS)[number]) =>
     onHome ? active === l.id && l.id !== 'top' : l.href !== '/' && !l.href.startsWith('/#') && pathname.startsWith(l.href);
   const solid = scrolled || open || !onHome;
+  // On larger screens the bar shrinks into a floating capsule once the page scrolls.
+  const floating = scrolled && !open;
   // Dark pages keep a dark bar; light pages a white one.
-  const tone = dark && !open ? 'dark' : 'light';
+  const tone = (dark || overDark) && !open ? 'dark' : 'light';
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ease-[var(--ease)] ${
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ease-[var(--ease)] md:border-b-0 md:bg-transparent md:backdrop-blur-none ${
         tone === 'dark'
-          ? `${scrolled ? 'border-b border-white/10 bg-black/72 backdrop-blur-xl backdrop-saturate-150' : 'border-b border-transparent bg-transparent'} nav-dark`
+          ? `${scrolled ? 'max-md:border-b max-md:border-white/10 max-md:bg-black/72 max-md:backdrop-blur-xl' : 'border-b border-transparent bg-transparent'} nav-dark`
           : solid
-            ? 'border-b border-line bg-white/72 backdrop-blur-xl backdrop-saturate-150'
+            ? 'max-md:border-b max-md:border-line max-md:bg-white/72 max-md:backdrop-blur-xl max-md:backdrop-saturate-150'
             : 'border-b border-transparent bg-transparent'
       }`}
     >
-      <nav aria-label="Main" className="container-wide flex h-[var(--nav-h)] items-center justify-between gap-6">
+      <nav
+        aria-label="Main"
+        className={`nav-capsule container-wide flex h-[var(--nav-h)] items-center justify-between gap-6 ${floating ? 'is-floating' : ''} ${
+          tone === 'dark' ? 'is-dark' : ''
+        }`}
+      >
         <Link
           href={onHome ? '#top' : '/'}
           className={`text-[17px] font-semibold tracking-[-0.02em] ${tone === 'dark' ? 'text-white' : 'text-ink'}`}
@@ -100,15 +146,21 @@ export function SiteNav({ dark = false }: { dark?: boolean }) {
           Beatrice Capule
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul ref={list} className="relative hidden items-center gap-1 md:flex">
+          <li
+            aria-hidden="true"
+            className={`nav-pill pointer-events-none absolute top-1/2 h-8 -translate-y-1/2 rounded-full ${tone === 'dark' ? 'bg-white/14' : 'bg-black/[0.06]'}`}
+            style={{ left: pill.left, width: pill.width, opacity: pill.width ? 1 : 0 }}
+          />
           {LINKS.slice(1).map((l, i) => {
             const current = isCurrent(l);
             return (
               <li key={l.id} data-load="fade" style={{ ['--i' as string]: i }}>
                 <Link
                   href={href(l)}
+                  data-nav={l.id}
                   aria-current={current ? (onHome ? 'true' : 'page') : undefined}
-                  className={`relative inline-flex min-h-11 items-center px-3 text-[13px] tracking-[-0.005em] transition-colors duration-200 ${
+                  className={`relative z-10 inline-flex min-h-11 items-center px-3 text-[13px] tracking-[-0.005em] transition-colors duration-200 ${
                     tone === 'dark'
                       ? current
                         ? 'text-white'
@@ -119,12 +171,6 @@ export function SiteNav({ dark = false }: { dark?: boolean }) {
                   }`}
                 >
                   {l.label}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-x-3 bottom-[11px] h-px origin-left transition-transform duration-300 ease-[var(--ease)] ${
-                      tone === 'dark' ? 'bg-white' : 'bg-ink'
-                    } ${current ? 'scale-x-100' : 'scale-x-0'}`}
-                  />
                 </Link>
               </li>
             );

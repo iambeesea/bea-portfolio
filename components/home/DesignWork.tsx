@@ -19,7 +19,12 @@ export function DesignWork({ projects }: { projects: Project[] }) {
             <p data-reveal="fade" className="text-eyebrow m-0">
               Design & branding
             </p>
-            <MaskText id="design-title" lines={['Made to the brand,', 'down to the pixel.']} className="m-0 mt-4 text-headline" delay={1} />
+            <MaskText
+              id="design-title"
+              lines={['Made to the brand,', 'down to the *pixel.*']}
+              className="m-0 mt-4 text-headline"
+              delay={1}
+            />
           </div>
           <Link
             data-reveal="fade"

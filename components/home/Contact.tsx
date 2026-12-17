@@ -18,7 +18,7 @@ export function Contact({ sendMessage }: { sendMessage: (form: FormData) => Prom
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-deep text-white">
+    <section id="contact" data-nav-dark aria-labelledby="contact-title" className="bg-deep text-white">
       <div className="container-wide section-y grid gap-[clamp(48px,7vw,112px)] lg:grid-cols-12">
         <div className="lg:col-span-6">
           <p data-reveal="fade" className="m-0 text-[13px] font-semibold text-white/55">
@@ -26,7 +26,7 @@ export function Contact({ sendMessage }: { sendMessage: (form: FormData) => Prom
           </p>
           <MaskText
             id="contact-title"
-            lines={['Let’s build', 'something', 'meaningful.']}
+            lines={['Let’s build', 'something', '*meaningful.*']}
             className="m-0 mt-4 text-headline text-white"
             delay={1}
           />

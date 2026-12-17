@@ -98,7 +98,7 @@ export function Expertise() {
         <p data-reveal="fade" className="text-eyebrow m-0">
           Expertise
         </p>
-        <MaskText id="expertise-title" lines={['One person,', 'the whole build.']} className="m-0 mt-4 text-headline" delay={1} />
+        <MaskText id="expertise-title" lines={['One person,', 'the *whole build.*']} className="m-0 mt-4 text-headline" delay={1} />
 
         <ol className="m-0 mt-[clamp(48px,7vw,96px)] grid list-none gap-x-[clamp(32px,5vw,80px)] p-0 lg:grid-cols-2">
           {CAPABILITIES.map((c, i) => (

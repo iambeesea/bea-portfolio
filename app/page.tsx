@@ -5,6 +5,8 @@ import { DesignWork } from '@/components/home/DesignWork';
 import { ExperienceTimeline } from '@/components/home/ExperienceTimeline';
 import { Expertise } from '@/components/home/Expertise';
 import { Hero } from '@/components/home/Hero';
+import { Numbers } from '@/components/home/Numbers';
+import { ToolMarquee } from '@/components/home/ToolMarquee';
 import { Showreel } from '@/components/home/Showreel';
 import { StudioTeaser } from '@/components/home/StudioTeaser';
 import { Systems } from '@/components/home/Systems';
@@ -15,6 +17,7 @@ import { HashRedirect } from '@/components/site/HashRedirect';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteNav } from '@/components/site/SiteNav';
 import { getPortfolioContent } from '@/lib/content';
+import { automations, clientSites, videos } from '@/lib/work';
 
 // Rendered on the server and cached; content edited in Supabase appears
 // within five minutes without a redeploy.
@@ -30,6 +33,15 @@ export default async function HomePage() {
       <SiteNav />
       <main className="page-in">
         <Hero currentRole={current ? { role: current.role, company: current.company } : undefined} />
+        <Numbers
+          stats={[
+            { value: content.projects.length, label: 'Projects in this portfolio', tone: 'panel' },
+            { value: clientSites(content.projects).length, label: 'Client websites', tone: 'panel' },
+            { value: automations.length, label: 'Automations in production', tone: 'accent' },
+            { value: videos.length, label: 'Films and reels', tone: 'dark' },
+          ]}
+        />
+        <ToolMarquee />
         <Work projects={content.projects} />
         <Showreel />
         <Systems projects={content.projects} />

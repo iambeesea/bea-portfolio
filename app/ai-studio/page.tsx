@@ -43,7 +43,7 @@ export default async function AiStudioPage() {
             <p data-load="fade" className="text-eyebrow m-0 text-white/60">
               AI Studio
             </p>
-            <MaskText as="h1" lines={['Intelligence', 'meets imagination.']} className="m-0 mt-4 text-display" delay={1} load />
+            <MaskText as="h1" lines={['Intelligence', 'meets *imagination.*']} className="m-0 mt-4 text-display" delay={1} load />
             <p data-load className="m-0 mt-8 max-w-[50ch] text-lede text-white/75" style={{ ['--i' as string]: 2 }}>
               I use AI in two places: to produce films and visuals for brands, and to build software faster without lowering the bar on how
               it’s reviewed, tested and shipped.

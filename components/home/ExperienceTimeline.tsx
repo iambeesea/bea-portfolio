@@ -39,11 +39,16 @@ function Group({ title, items }: { title: string; items: Experience[] }) {
       <h3 data-reveal="fade" className="m-0 text-[13px] font-semibold text-muted lg:col-span-3">
         {title}
       </h3>
-      <ol className="m-0 list-none border-t border-line p-0 lg:col-span-9">
-        {items.map((e, i) => (
-          <Entry key={`${e.role}-${e.company}`} item={e} i={i} />
-        ))}
-      </ol>
+      <div className="relative lg:col-span-9">
+        <span aria-hidden="true" className="absolute top-0 bottom-0 -left-[clamp(16px,2vw,28px)] hidden w-px bg-line md:block">
+          <span className="timeline-progress absolute inset-0 bg-ink" />
+        </span>
+        <ol className="m-0 list-none border-t border-line p-0">
+          {items.map((e, i) => (
+            <Entry key={`${e.role}-${e.company}`} item={e} i={i} />
+          ))}
+        </ol>
+      </div>
     </div>
   );
 }

@@ -31,7 +31,7 @@ export function StudioTeaser() {
         <p data-reveal="fade" className="text-eyebrow m-0">
           AI Studio
         </p>
-        <MaskText id="studio-title" lines={['Intelligence', 'meets imagination.']} className="m-0 mt-4 text-headline" delay={1} />
+        <MaskText id="studio-title" lines={['Intelligence', 'meets *imagination.*']} className="m-0 mt-4 text-headline" delay={1} />
 
         <ul className="m-0 mt-[clamp(48px,7vw,88px)] grid list-none gap-4 p-0 md:grid-cols-3">
           {PILLARS.map((p, i) => (

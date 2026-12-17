@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Instrument_Serif } from 'next/font/google';
+import { HireBar } from '@/components/site/HireBar';
 import { RevealObserver } from '@/components/site/RevealObserver';
 import { site } from '@/lib/site';
 import './globals.css';
 
 // Self-hosted at build time: no request to Google when the page loads.
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+// One italic serif for the accent word in a few headlines.
+const accent = Instrument_Serif({ weight: '400', style: 'italic', subsets: ['latin'], variable: '--font-accent', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -53,12 +56,13 @@ const jsScript = `document.documentElement.classList.add('js')`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${accent.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: jsScript }} />
       </head>
       <body>
         {children}
+        <HireBar />
         <RevealObserver />
       </body>
     </html>

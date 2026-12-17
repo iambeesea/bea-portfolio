@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { MaskText } from '@/components/site/MaskText';
+import { LeadFlow } from '@/components/home/LeadFlow';
 import { Automations } from '@/components/work/Automations';
 import { ProjectCard } from '@/components/work/ProjectCard';
 import { FEATURED, projectsIn } from '@/lib/work';
@@ -19,7 +20,7 @@ export function Systems({ projects }: { projects: Project[] }) {
             <p data-reveal="fade" className="text-eyebrow m-0">
               Development & intelligent systems
             </p>
-            <MaskText id="systems-title" lines={['Software that runs', 'the business.']} className="m-0 mt-4 text-headline" delay={1} />
+            <MaskText id="systems-title" lines={['Software that runs', 'the *business.*']} className="m-0 mt-4 text-headline" delay={1} />
           </div>
           <p
             data-reveal="fade"
@@ -34,6 +35,13 @@ export function Systems({ projects }: { projects: Project[] }) {
           {apps.map((p, i) => (
             <ProjectCard key={p.slug} project={p} i={i} />
           ))}
+        </div>
+
+        <div className="mt-[clamp(72px,9vw,128px)]">
+          <h3 data-reveal="fade" className="m-0 mb-8 text-[clamp(22px,2.2vw,28px)] font-semibold tracking-[-0.025em] text-ink">
+            From a lead to a report, connected
+          </h3>
+          <LeadFlow />
         </div>
 
         <div className="mt-[clamp(72px,9vw,128px)]">
