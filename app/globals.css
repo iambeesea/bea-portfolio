@@ -868,3 +868,225 @@
     display: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* iPhone mockup, drawn in CSS.                                          */
+/* ------------------------------------------------------------------ */
+.phone {
+  position: relative;
+  aspect-ratio: 393 / 852;
+  border-radius: 15% / 7%;
+  background: linear-gradient(145deg, #3a3a3c, #1c1c1e 40%, #2c2c2e 70%, #48484a);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(255 255 255 / 0.14),
+    0 2px 0 1px rgb(0 0 0 / 0.5),
+    0 40px 80px -20px rgb(15 23 42 / 0.45),
+    0 18px 36px -18px rgb(15 23 42 / 0.4);
+}
+.phone::before,
+.phone::after {
+  /* Side buttons. */
+  content: '';
+  position: absolute;
+  width: 1.2%;
+  border-radius: 2px;
+  background: #2c2c2e;
+}
+.phone::before {
+  left: -1%;
+  top: 20%;
+  height: 6%;
+}
+.phone::after {
+  right: -1%;
+  top: 26%;
+  height: 10%;
+}
+.phone-screen {
+  /* Insets, not padding: percentage padding follows the parent's width, insets follow the phone. */
+  position: absolute;
+  inset: 1.48% 3.2%;
+  overflow: hidden;
+  border-radius: 12.5% / 5.9%;
+  background: #0e1624;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+}
+.phone-status {
+  position: relative;
+  flex: none;
+  height: 13cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8cqw 0 9.5cqw;
+  color: #fff;
+  font-size: 4.2cqw;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.phone-island {
+  position: absolute;
+  left: 50%;
+  top: 2.8cqw;
+  width: 31cqw;
+  height: 9cqw;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #000;
+}
+.phone-icons {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+}
+.phone-icons svg {
+  width: auto;
+  height: 3.1cqw;
+}
+.phone-viewport {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+.phone-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transform: scale(1.03);
+  transition:
+    opacity 600ms var(--ease),
+    transform 900ms var(--ease);
+}
+.phone-shot.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+/* Soft colour behind a phone. */
+.app-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 8% -30%;
+  background:
+    radial-gradient(45% 50% at 35% 45%, rgb(0 113 227 / 0.22), transparent 70%),
+    radial-gradient(40% 45% at 65% 60%, rgb(24 196 204 / 0.22), transparent 70%);
+  filter: blur(30px);
+}
+
+/* Spotlight steps: the current one is full strength, the rest recede. */
+.app-step {
+  opacity: 0.32;
+  transition: opacity 500ms var(--ease);
+}
+.app-step.is-active {
+  opacity: 1;
+}
+
+/* A phone that rises and settles as it scrolls in. */
+.js [data-reveal='phone'] {
+  opacity: 0;
+  transform: translate3d(0, 60px, 0) rotate(-2deg) scale(0.96);
+  transition:
+    opacity 900ms var(--ease),
+    transform 1100ms var(--ease);
+}
+.js [data-reveal='phone'].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Project previews: tilt, sheen and a "View project" pill.              */
+/* ------------------------------------------------------------------ */
+.tilt-wrap {
+  perspective: 1100px;
+}
+.tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition:
+    transform 700ms var(--ease),
+    box-shadow 700ms var(--ease);
+  will-change: transform;
+}
+.tilt[data-tilt='on'] {
+  transition:
+    transform 120ms linear,
+    box-shadow 700ms var(--ease);
+  box-shadow: 0 30px 60px -28px rgb(15 23 42 / 0.35);
+}
+.tilt-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  background: radial-gradient(60% 60% at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.28), transparent 60%);
+  mix-blend-mode: soft-light;
+  transition: opacity 400ms var(--ease);
+}
+.tilt[data-tilt='on'] .tilt-glare {
+  opacity: 1;
+}
+.tilt-pill {
+  pointer-events: none;
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: rgb(255 255 255 / 0.86);
+  color: #1d1d1f;
+  font-size: 13px;
+  font-weight: 600;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity 350ms var(--ease),
+    transform 450ms var(--ease);
+}
+.group:hover .tilt-pill,
+.group:focus-visible .tilt-pill {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .tilt-pill {
+    display: none;
+  }
+}
+
+/* Shared-element morph between a project's picture and its page. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 380ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-shot,
+  .app-step,
+  .js [data-reveal='phone'],
+  .tilt,
+  .tilt-pill {
+    transition: none;
+    transform: none;
+  }
+  .js [data-reveal='phone'] {
+    opacity: 1;
+  }
+}

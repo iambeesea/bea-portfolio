@@ -1,5 +1,6 @@
 import { sendContactMessage } from '@/app/actions/contact';
 import { About } from '@/components/home/About';
+import { AppSpotlight } from '@/components/home/AppSpotlight';
 import { Contact } from '@/components/home/Contact';
 import { DesignWork } from '@/components/home/DesignWork';
 import { ExperienceTimeline } from '@/components/home/ExperienceTimeline';
@@ -43,6 +44,7 @@ export default async function HomePage() {
         />
         <ToolMarquee />
         <Work projects={content.projects} />
+        <AppSpotlight />
         <Showreel />
         <Systems projects={content.projects} />
         <Websites projects={content.projects} />

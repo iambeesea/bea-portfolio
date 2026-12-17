@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { ViewTransition } from 'react';
+import { TiltMedia } from '@/components/site/TiltMedia';
 import { Media } from '@/components/site/Media';
 import { STATUS_NOTE, statusOf, type Status } from '@/lib/work';
 import type { Project } from '@/types/content';
@@ -37,17 +39,19 @@ export function ProjectCard({
 }) {
   return (
     <Link href={`/work/${p.slug}`} className="group block" data-reveal style={{ ['--i' as string]: i % 3 }}>
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius)] bg-panel">
+      <TiltMedia className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius)] bg-panel">
         {p.thumbnailUrl ? (
-          <Media
-            src={p.thumbnailUrl}
-            alt=""
-            priority={priority}
-            sizes={sizes ?? '(max-width: 768px) 92vw, (max-width: 1280px) 46vw, 30vw'}
-            className="transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.03]"
-          />
+          <ViewTransition name={`cover-${p.slug}`}>
+            <Media
+              src={p.thumbnailUrl}
+              alt=""
+              priority={priority}
+              sizes={sizes ?? '(max-width: 768px) 92vw, (max-width: 1280px) 46vw, 30vw'}
+              className="transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.03]"
+            />
+          </ViewTransition>
         ) : null}
-      </div>
+      </TiltMedia>
       <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
         <p className="m-0 text-[13px] text-muted">{[p.tag, p.year].filter(Boolean).join(' · ')}</p>
         <StatusPill status={statusOf(p.slug)} />

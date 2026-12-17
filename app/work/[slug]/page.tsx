@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ViewTransition } from 'react';
+import { PhoneMockup } from '@/components/site/PhoneMockup';
 import { notFound } from 'next/navigation';
 import { Media } from '@/components/site/Media';
 import { MaskText } from '@/components/site/MaskText';
@@ -9,7 +11,7 @@ import { VideoGallery } from '@/components/video/VideoGallery';
 import { CategoryView } from '@/components/work/CategoryView';
 import { StatusPill } from '@/components/work/ProjectCard';
 import { getPortfolioContent } from '@/lib/content';
-import { categories, categoriesOf, categoryBySlug, statusOf, videoBriefs, videosFor } from '@/lib/work';
+import { categories, categoriesOf, categoryBySlug, phoneFeatures, statusOf, videoBriefs, videosFor } from '@/lib/work';
 import type { Project } from '@/types/content';
 
 export const revalidate = 300;
@@ -190,7 +192,9 @@ async function ProjectPage({ slug }: { slug: string }) {
               data-reveal="image"
               className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] bg-panel sm:aspect-[16/10]"
             >
-              <Media src={p.thumbnailUrl} alt={`${p.name}, cover`} priority sizes="(max-width: 1440px) 94vw, 1440px" />
+              <ViewTransition name={`cover-${p.slug}`}>
+                <Media src={p.thumbnailUrl} alt={`${p.name}, cover`} priority sizes="(max-width: 1440px) 94vw, 1440px" />
+              </ViewTransition>
             </div>
           </div>
         ) : null}
@@ -238,7 +242,7 @@ async function ProjectPage({ slug }: { slug: string }) {
 
         {/* Features */}
         {features.length ? (
-          <section aria-labelledby="features-title" className="border-t border-line bg-bg section-y">
+          <section aria-labelledby="features-title" className="overflow-x-clip border-t border-line bg-bg section-y">
             <div className="container-wide">
               <p data-reveal="fade" className="text-eyebrow m-0">
                 Key features
@@ -247,10 +251,24 @@ async function ProjectPage({ slug }: { slug: string }) {
               <div className="mt-[clamp(48px,7vw,96px)] grid gap-[clamp(64px,9vw,128px)]">
                 {features.map((text, i) => {
                   const media = p.featureImages?.[i];
-                  const img = films.length && isVideo(media) ? undefined : media;
+                  const phone = phoneFeatures[p.slug]?.[i];
+                  const img = phone || (films.length && isVideo(media)) ? undefined : media;
                   const flip = i % 2 === 1;
                   return (
                     <div key={i} className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
+                      {phone ? (
+                        <div
+                          data-reveal="phone"
+                          className={`app-stage relative flex justify-center md:col-span-7 ${flip ? 'md:order-2' : ''}`}
+                        >
+                          <div aria-hidden="true" className="app-glow" />
+                          <PhoneMockup
+                            screens={[{ src: phone, alt: `${p.name}: ${text.split(':')[0]}` }]}
+                            className="w-[min(72vw,320px)]"
+                            sizes="(max-width: 768px) 72vw, 320px"
+                          />
+                        </div>
+                      ) : null}
                       {img ? (
                         <div
                           data-reveal="image"
@@ -260,7 +278,7 @@ async function ProjectPage({ slug }: { slug: string }) {
                         </div>
                       ) : null}
                       <div
-                        className={img ? `md:col-span-5 ${flip ? 'md:order-1' : ''}` : 'md:col-span-8 md:col-start-5'}
+                        className={img || phone ? `md:col-span-5 ${flip ? 'md:order-1' : ''}` : 'md:col-span-8 md:col-start-5'}
                         data-reveal
                         style={{ ['--i' as string]: 1 }}
                       >

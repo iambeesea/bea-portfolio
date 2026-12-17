@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { ViewTransition } from 'react';
+import { TiltMedia } from '@/components/site/TiltMedia';
 import { Media } from '@/components/site/Media';
 import { MaskText } from '@/components/site/MaskText';
 import { FEATURED, categoriesOf } from '@/lib/work';
@@ -64,15 +66,17 @@ function Showcase({ project: p, index }: { project: Project; index: number }) {
           className="scale-in relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] bg-panel sm:aspect-[16/9]"
         >
           {p.thumbnailUrl ? (
-            <div className="parallax-media absolute inset-0">
-              <Media
-                src={p.thumbnailUrl}
-                alt=""
-                priority
-                sizes="(max-width: 1440px) 94vw, 1440px"
-                className="transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.02]"
-              />
-            </div>
+            <ViewTransition name={`cover-${p.slug}`}>
+              <div className="parallax-media absolute inset-0">
+                <Media
+                  src={p.thumbnailUrl}
+                  alt=""
+                  priority
+                  sizes="(max-width: 1440px) 94vw, 1440px"
+                  className="transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.02]"
+                />
+              </div>
+            </ViewTransition>
           ) : null}
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-12">
@@ -97,18 +101,19 @@ function Feature({ project: p, index, flip }: { project: Project; index: number;
   return (
     <article>
       <Link href={`/work/${p.slug}`} className="group grid items-center gap-8 md:grid-cols-12 md:gap-12">
-        <div
-          data-reveal="image"
-          className={`relative aspect-[16/11] overflow-hidden rounded-[var(--radius-lg)] bg-panel md:col-span-7 ${flip ? 'md:order-2' : ''}`}
-        >
-          {p.thumbnailUrl ? (
-            <Media
-              src={p.thumbnailUrl}
-              alt=""
-              sizes="(max-width: 768px) 94vw, 58vw"
-              className="transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.03]"
-            />
-          ) : null}
+        <div data-reveal="image" className={`md:col-span-7 ${flip ? 'md:order-2' : ''}`}>
+          <TiltMedia className="relative aspect-[16/11] overflow-hidden rounded-[var(--radius-lg)] bg-panel">
+            {p.thumbnailUrl ? (
+              <ViewTransition name={`cover-${p.slug}`}>
+                <Media
+                  src={p.thumbnailUrl}
+                  alt=""
+                  sizes="(max-width: 768px) 94vw, 58vw"
+                  className="transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.03]"
+                />
+              </ViewTransition>
+            ) : null}
+          </TiltMedia>
         </div>
         <div className={`md:col-span-5 ${flip ? 'md:order-1' : ''}`} data-reveal style={{ ['--i' as string]: 1 }}>
           <p className="m-0 text-[13px] text-muted tabular-nums">

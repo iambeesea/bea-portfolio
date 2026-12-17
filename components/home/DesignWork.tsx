@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Media } from '@/components/site/Media';
+import { TiltMedia } from '@/components/site/TiltMedia';
 import { MaskText } from '@/components/site/MaskText';
 import { FEATURED, projectsIn } from '@/lib/work';
 import type { Project } from '@/types/content';
@@ -43,7 +44,9 @@ export function DesignWork({ projects }: { projects: Project[] }) {
           {items.map((p, i) => (
             <li key={p.slug} className={i < 2 ? 'md:col-span-3' : 'md:col-span-2'} data-reveal style={{ ['--i' as string]: i % 3 }}>
               <Link href={`/work/${p.slug}`} className="group block">
-                <div className={`relative overflow-hidden rounded-[var(--radius)] bg-panel ${i < 2 ? 'aspect-[4/3]' : 'aspect-square'}`}>
+                <TiltMedia
+                  className={`relative overflow-hidden rounded-[var(--radius)] bg-panel ${i < 2 ? 'aspect-[4/3]' : 'aspect-square'}`}
+                >
                   {p.thumbnailUrl ? (
                     <Media
                       src={p.thumbnailUrl}
@@ -52,7 +55,7 @@ export function DesignWork({ projects }: { projects: Project[] }) {
                       className="transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.04]"
                     />
                   ) : null}
-                </div>
+                </TiltMedia>
                 <p className="m-0 mt-4 text-[13px] text-muted">{p.tag}</p>
                 <h3 className="m-0 mt-1 text-[19px] font-semibold tracking-[-0.02em] text-ink transition-colors duration-300 group-hover:text-accent-ink">
                   {p.name}

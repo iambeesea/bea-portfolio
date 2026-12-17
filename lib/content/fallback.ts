@@ -66,7 +66,7 @@ export const fallbackContent: PortfolioContent = {
       overview:
         'A mobile app I built with Expo for a client’s door-to-door sales team. It gives the team one place to run the day: reps tap a property on the map to turn it into a lead, record every visit through a guided outcome flow, and see their own numbers and standings, while managers draw territories, follow the pipeline and review the team’s results.',
       roleDetail: 'Built the mobile app with Expo and React Native for the client.',
-      thumbnailUrl: '/images/projects/field-sales.webp',
+      thumbnailUrl: '/images/projects/app-cover.webp',
     },
     {
       slug: 'courtmate',

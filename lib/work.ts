@@ -408,3 +408,51 @@ export function clientSiteNotes(projects: Project[]): string[] {
   const collection = projects.find((p) => p.slug === 'client-websites');
   return (collection?.features ?? []).filter((_, i) => !collection?.featureImages?.[i]);
 }
+
+/* ------------------------------------------------------------------ */
+/* Field sales app: screens from the app's own demo mode (made-up team).  */
+/* ------------------------------------------------------------------ */
+
+/** The steps of a rep's day, each with the screen that shows it. */
+export const appSteps = [
+  {
+    title: 'The day at a glance',
+    text: 'Today opens on the next stop and how far away it is, the day’s appointments and follow-ups, and where the rep stands on the team.',
+    screen: '/images/projects/app-today.webp',
+  },
+  {
+    title: 'Leads from the map',
+    text: 'Tap a property to see its address and street photo and save it as a lead. Pins cluster, the route is drawn, and live location keeps the rep oriented.',
+    screen: '/images/projects/app-map.webp',
+  },
+  {
+    title: 'What happened at the door',
+    text: 'Big targets with colour, icon and label, so they read in sunlight. No Answer, about two thirds of knocks, finishes in two taps.',
+    screen: '/images/projects/app-visit-outcome.webp',
+  },
+  {
+    title: 'Details, then the next door',
+    text: 'Contact details, quick notes, dictation and photos, then the follow-up. Everything saves on the phone first and syncs when there’s signal.',
+    screen: '/images/projects/app-visit-details.webp',
+  },
+  {
+    title: 'Pipeline from New to Won',
+    text: 'Every stage with its count and value, laid out as a stacked funnel that works on a phone instead of a kanban board that doesn’t.',
+    screen: '/images/projects/app-pipeline.webp',
+  },
+  {
+    title: 'Standings and honours',
+    text: 'Points, the team board and the day’s honours by day, week or month, so everyone can see who is leading.',
+    screen: '/images/projects/app-standings.webp',
+  },
+];
+
+/** Projects whose feature rows show phone screens in an iPhone frame instead of a wide picture. */
+export const phoneFeatures: Record<string, string[]> = {
+  'field-sales-app': [
+    '/images/projects/app-standings.webp',
+    '/images/projects/app-map.webp',
+    '/images/projects/app-visit-outcome.webp',
+    '/images/projects/app-pipeline.webp',
+  ],
+};
