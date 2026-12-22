@@ -1,41 +1,47 @@
 import { RoleRotator } from '@/components/home/RoleRotator';
+import { ScratchCard } from '@/components/home/ScratchCard';
 import { MaskText } from '@/components/site/MaskText';
 import { site } from '@/lib/site';
 
 type Props = { currentRole?: { role: string; company: string } };
 
-/** Typography-first introduction: who I am, the three disciplines, one line about the work, and two ways in. */
+/** Typography-first introduction: who I am, the three disciplines, one line about the work, two ways in, and a scratch card hiding my portrait. */
 export function Hero({ currentRole }: Props) {
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative">
-      <div className="container-wide pt-[calc(var(--nav-h)+clamp(72px,13vw,184px))] pb-[clamp(72px,10vw,140px)]">
-        <p data-load="fade" className="m-0 text-[15px] font-medium tracking-[-0.01em] text-muted" style={{ ['--i' as string]: 1 }}>
-          Beatrice Capule
-        </p>
-
-        <MaskText
-          as="h1"
-          id="hero-title"
-          lines={['Where technology', 'meets *creativity.*']}
-          className="m-0 mt-5 text-display text-ink"
-          delay={1}
-          load
-        />
-        <p
-          data-load="fade"
-          className="m-0 mt-6 text-[clamp(19px,2vw,26px)] leading-snug font-semibold tracking-[-0.02em] text-muted"
-          style={{ ['--i' as string]: 3 }}
-        >
-          <RoleRotator
-            lines={[
-              'Software Developer · AI Automation · Digital Creative',
-              'AI Developer · Internal Tools · LLM Features',
-              'Shopify Developer · DTC Funnels · Tech Operations',
-            ]}
+    <section id="top" aria-labelledby="hero-title" className="relative overflow-x-clip">
+      <div className="container-wide grid pt-[calc(var(--nav-h)+clamp(64px,8vw,112px))] pb-[clamp(72px,8vw,120px)] lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-x-[clamp(32px,4vw,64px)]">
+        <div>
+          <MaskText
+            as="h1"
+            id="hero-title"
+            lines={['Where technology', 'meets *creativity.*']}
+            className="m-0 text-display text-ink lg:text-[clamp(70px,7.05vw,118px)]"
+            delay={1}
+            load
           />
-        </p>
+          <p
+            data-load="fade"
+            className="m-0 mt-6 text-[clamp(19px,2vw,26px)] leading-snug font-semibold tracking-[-0.02em] text-muted"
+            style={{ ['--i' as string]: 3 }}
+          >
+            <RoleRotator
+              lines={[
+                'Software Developer · AI Automation · Digital Creative',
+                'AI Developer · Internal Tools · LLM Features',
+                'Shopify Developer · DTC Funnels · Tech Operations',
+              ]}
+            />
+          </p>
+        </div>
 
-        <div className="mt-[clamp(48px,7vw,96px)] grid gap-10 lg:grid-cols-12 lg:items-end">
+        <div data-load="fade" className="order-last mt-16 lg:order-none lg:mt-0" style={{ ['--i' as string]: 4 }}>
+          <ScratchCard
+            src="/images/bea-sablay.jpg"
+            alt="Beatrice Capule smiling, in a cream Filipiniana top with her University of the Philippines sablay"
+          />
+        </div>
+
+        <div className="mt-[clamp(40px,5vw,72px)] grid gap-10 lg:col-span-2 lg:grid-cols-12 lg:items-end">
           <p data-load className="m-0 max-w-[34ch] text-lede text-body lg:col-span-6" style={{ ['--i' as string]: 4 }}>
             I design, develop and automate digital experiences, from business systems and client websites to AI-made product films.
           </p>

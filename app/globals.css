@@ -1328,3 +1328,179 @@
     transform: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Hero scratch card: silver foil over the portrait.                     */
+/* ------------------------------------------------------------------ */
+.scratch {
+  width: min(100%, 340px);
+  margin-inline: auto;
+}
+@media (min-width: 1024px) {
+  .scratch {
+    width: clamp(264px, 27vw, 400px);
+  }
+}
+.scratch-stage {
+  position: relative;
+}
+.scratch-card {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #dfe5f1;
+  box-shadow:
+    0 0 0 1px rgb(15 23 42 / 0.06),
+    0 34px 70px -34px rgb(15 23 42 / 0.45);
+  user-select: none;
+  -webkit-user-select: none;
+  /* Sideways swipes scratch; up and down still scrolls the page. */
+  touch-action: pan-y;
+}
+.scratch-photo {
+  object-fit: cover;
+  object-position: 50% 12%;
+  pointer-events: none;
+}
+.scratch-cover,
+.scratch-foil,
+.scratch-sheen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Plain foil until the canvas has drawn, so the photo is never given away early. */
+.scratch-cover {
+  display: none;
+  background: linear-gradient(128deg, #dfe5f1, #f8f9fc 22%, #c6d1e6 42%, #eef1f8 60%, #d5cdec 80%, #c0cce3);
+}
+.js .scratch:not(.is-ready) .scratch-cover {
+  display: block;
+}
+.scratch-foil {
+  transition:
+    opacity 700ms var(--ease),
+    transform 900ms var(--ease),
+    filter 700ms var(--ease);
+}
+.scratch.is-open .scratch-foil {
+  opacity: 0;
+  transform: scale(1.08);
+  filter: blur(6px);
+  pointer-events: none;
+}
+.scratch.is-ready .scratch-photo {
+  transform: scale(1.06);
+  transition: transform 1400ms var(--ease);
+}
+.scratch.is-open .scratch-photo {
+  transform: none;
+}
+.scratch-sheen {
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.55) 50%, transparent 60%);
+  transform: translate3d(-110%, 0, 0);
+}
+.scratch.is-open .scratch-sheen {
+  animation: scratch-sheen 1200ms 150ms var(--ease) both;
+}
+@keyframes scratch-sheen {
+  to {
+    transform: translate3d(110%, 0, 0);
+  }
+}
+.scratch-hello {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 72px 22px 20px;
+  display: grid;
+  gap: 2px;
+  color: #fff;
+  font-size: 15px;
+  background: linear-gradient(transparent, rgb(8 12 22 / 0.78));
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 700ms 350ms var(--ease),
+    transform 900ms 350ms var(--ease);
+}
+.scratch-hello .accent-type {
+  font-family: var(--font-accent), Georgia, serif;
+  font-style: italic;
+  font-size: 38px;
+  line-height: 1.05;
+}
+.scratch.is-open .scratch-hello {
+  opacity: 1;
+  transform: none;
+}
+.scratch-flakes {
+  position: absolute;
+  inset: -60px;
+  width: calc(100% + 120px);
+  height: calc(100% + 120px);
+  pointer-events: none;
+}
+/* The mouse becomes a coin while there is foil left. */
+.scratch-coin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease);
+}
+.scratch-coin > span {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 999px;
+  color: #fff;
+  font-family: var(--font-accent), Georgia, serif;
+  font-style: italic;
+  font-size: 30px;
+  line-height: 1;
+  padding-bottom: 4px;
+  background: radial-gradient(circle at 32% 28%, #5aa9ff, var(--accent) 48%, #0058b0);
+  box-shadow:
+    inset 0 0 0 3px rgb(255 255 255 / 0.28),
+    0 8px 18px rgb(0 40 100 / 0.35);
+}
+@media (hover: hover) and (pointer: fine) {
+  .scratch.is-ready:not(.is-open) .scratch-card {
+    cursor: none;
+  }
+  .scratch.is-ready:not(.is-open) .scratch-card:hover .scratch-coin {
+    opacity: 1;
+  }
+}
+.scratch-note {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 14px 4px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.scratch-note button {
+  min-height: 32px;
+  color: var(--accent-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.scratch-note button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* The button needs scripting; without it the photo is already showing. */
+html:not(.js) .scratch-note,
+html:not(.js) .scratch-foil {
+  display: none;
+}
