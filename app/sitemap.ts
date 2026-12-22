@@ -3,6 +3,9 @@ import { getPortfolioContent } from '@/lib/content';
 import { site } from '@/lib/site';
 import { categories } from '@/lib/work';
 
+// Refresh like the pages do, so a project added in Supabase is listed without a new deploy.
+export const revalidate = 300;
+
 // The home page, the main pages, each work collection and one page per project.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { projects } = await getPortfolioContent();
