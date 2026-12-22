@@ -220,10 +220,14 @@
   transform: none;
 }
 
-/* Curtain image reveal: the frame opens upward while the picture settles. */
+/* Curtain image reveal: the frame opens upward while the picture settles.
+   The clip sits on the child: browsers never report an element that clips
+   itself to nothing as on screen, so it would stay hidden for good. */
 .js [data-reveal='image'] {
   opacity: 1;
   transform: none;
+}
+.js [data-reveal='image'] > * {
   clip-path: inset(100% 0 0 0 round var(--radius-lg));
   transition: clip-path var(--dur-reveal) var(--ease);
   transition-delay: calc(var(--i, 0) * var(--stagger));
@@ -233,7 +237,7 @@
   transform: scale(1.08);
   transition: transform calc(var(--dur-reveal) + 300ms) var(--ease);
 }
-.js [data-reveal='image'].is-in {
+.js [data-reveal='image'].is-in > * {
   clip-path: inset(0 0 0 0 round var(--radius-lg));
 }
 .js [data-reveal='image'].is-in img,
@@ -244,7 +248,7 @@
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal],
   .js [data-reveal='mask'] .line > span,
-  .js [data-reveal='image'],
+  .js [data-reveal='image'] > *,
   .js [data-reveal='image'] img,
   .js [data-reveal='image'] video {
     opacity: 1 !important;
@@ -1503,4 +1507,298 @@
 html:not(.js) .scratch-note,
 html:not(.js) .scratch-foil {
   display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* About: one portrait, half code and half design.                       */
+/* ------------------------------------------------------------------ */
+@property --split {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 50;
+}
+.split {
+  --split: 50;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #0b1020;
+  color: #fff;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  transition: --split 900ms var(--ease);
+}
+.split[data-live] {
+  transition: --split 110ms linear;
+}
+.split img {
+  object-fit: cover;
+  pointer-events: none;
+}
+.split-code,
+.split-design {
+  position: absolute;
+  inset: 0;
+}
+.split-code {
+  clip-path: inset(0 calc((100 - var(--split)) * 1%) 0 0);
+}
+.split-design {
+  clip-path: inset(0 0 0 calc(var(--split) * 1%));
+}
+.split-snippet {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  margin: 0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  background: rgb(11 16 32 / 0.88);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  font:
+    500 13px/1.6 ui-monospace,
+    'SF Mono',
+    Menlo,
+    monospace;
+  color: #dbe7ff;
+}
+.split-snippet b {
+  font-weight: 500;
+  color: #ff9fb2;
+}
+.split-snippet i {
+  font-style: normal;
+  color: #8fd0ff;
+}
+/* A design tool's selection box around the face. */
+.split-frame {
+  position: absolute;
+  inset: 9% 27% 47% 29%;
+  border: 1.5px solid #4aa3ff;
+}
+.split-frame > span {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #fff;
+  border: 1.5px solid #4aa3ff;
+}
+.split-frame > span:nth-child(1) {
+  top: -5px;
+  left: -5px;
+}
+.split-frame > span:nth-child(2) {
+  top: -5px;
+  right: -5px;
+}
+.split-frame > span:nth-child(3) {
+  bottom: -5px;
+  left: -5px;
+}
+.split-frame > span:nth-child(4) {
+  bottom: -5px;
+  right: -5px;
+}
+.split-swatches {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 8px;
+  background: rgb(255 255 255 / 0.92);
+}
+.split-swatches span {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+}
+.split-cursor {
+  position: absolute;
+  left: 73%;
+  top: 53%;
+  display: flex;
+  align-items: flex-start;
+  animation: split-drift 7s ease-in-out infinite;
+}
+.split-cursor > span {
+  margin: 12px 0 0 -2px;
+  border-radius: 4px 999px 999px 999px;
+  padding: 4px 10px;
+  background: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+@keyframes split-drift {
+  50% {
+    transform: translate3d(-14px, 18px, 0);
+  }
+}
+.split-line {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--split) * 1%);
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  box-shadow: 0 0 24px rgb(0 0 0 / 0.5);
+  pointer-events: none;
+}
+.split-line > span {
+  position: absolute;
+  top: 66%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+}
+.split-range {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.split-range:focus-visible ~ .split-line > span {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.split-sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 14px;
+  border-radius: 999px;
+  padding: 4px;
+  background: #e8e8ed;
+}
+.split-sides button {
+  min-height: 40px;
+  border-radius: 999px;
+  color: var(--body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 300ms var(--ease),
+    color 300ms var(--ease),
+    box-shadow 300ms var(--ease);
+}
+.split-sides button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgb(15 23 42 / 0.12);
+}
+
+/* About: what I do, one open at a time. */
+.verb {
+  border-top: 1px solid var(--line2);
+}
+.verb:last-child {
+  border-bottom: 1px solid var(--line2);
+}
+.verb summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: clamp(16px, 1.6vw, 22px);
+  cursor: pointer;
+  list-style: none;
+  color: var(--muted);
+  transition: color 300ms var(--ease);
+}
+.verb summary::-webkit-details-marker {
+  display: none;
+}
+.verb summary h3 {
+  transition: transform 500ms var(--ease);
+}
+.verb summary:hover,
+.verb[open] summary {
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .verb:not([open]) summary:hover h3 {
+    transform: translate3d(12px, 0, 0);
+  }
+}
+.verb-plus {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.verb-plus::before,
+.verb-plus::after {
+  content: '';
+  position: absolute;
+  inset: 8px 0;
+  background: currentColor;
+  transition: transform 500ms var(--ease);
+}
+.verb-plus::after {
+  transform: rotate(90deg);
+}
+.verb[open] .verb-plus::after {
+  transform: rotate(0deg);
+}
+@supports (interpolate-size: allow-keywords) {
+  .verb {
+    interpolate-size: allow-keywords;
+  }
+  .verb::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size 600ms var(--ease),
+      opacity 500ms var(--ease),
+      content-visibility 600ms allow-discrete;
+  }
+  .verb[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
+/* About: the sky over the Philippines right now. */
+.sky {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(170deg, #0a4fa8, #1f6fcb);
+}
+.sky[data-sky='dusk'] {
+  background: linear-gradient(170deg, #37286a, #a84355);
+}
+.sky[data-sky='night'] {
+  background:
+    radial-gradient(1.5px 1.5px at 18% 22%, #fff, transparent), radial-gradient(1px 1px at 34% 48%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 57% 16%, #fff, transparent), radial-gradient(1px 1px at 71% 40%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 88% 26%, #fff, transparent), radial-gradient(1px 1px at 80% 62%, #fff, transparent),
+    linear-gradient(170deg, #0b1020, #22315e);
+}
+.sky-orb {
+  position: absolute;
+  left: calc(var(--along, 0.5) * 84% + 2%);
+  top: calc(31% - var(--height, 0.8) * 12%);
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #ffd76a;
+  box-shadow: 0 0 60px 12px rgb(255 215 106 / 0.45);
+}
+.sky[data-sky='night'] .sky-orb {
+  background: #e9eefb;
+  box-shadow:
+    inset -9px -5px 0 #c3cde6,
+    0 0 50px 6px rgb(233 238 251 / 0.25);
 }
