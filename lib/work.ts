@@ -105,7 +105,7 @@ export const categories: Category[] = [
     seoTitle: 'UI/UX, Graphic Design & Branding',
     seoDescription:
       'UI/UX and graphic design by Beatrice Capule: website designs in Figma, Instagram carousels and social systems, and menu design for brands.',
-    projects: ['client-websites', 'trey-social-media', 'rion-events', 'kata-consulting', 'trey-coffee-menu'],
+    projects: ['client-websites', 'trey-social-media', 'kumon-social-media', 'rion-events', 'kata-consulting', 'trey-coffee-menu'],
   },
 ];
 
