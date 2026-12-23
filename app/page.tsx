@@ -52,7 +52,12 @@ export default async function HomePage() {
         <DesignWork projects={content.projects} />
         <Expertise />
         <About work={content.experience} leadership={content.leadership} education={content.education} />
-        <ExperienceTimeline work={content.experience} leadership={content.leadership} education={content.education} />
+        <ExperienceTimeline
+          work={content.experience}
+          leadership={content.leadership}
+          education={content.education}
+          projects={content.projects}
+        />
         <Contact sendMessage={sendContactMessage} />
       </main>
       <SiteFooter dark />
