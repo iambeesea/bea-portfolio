@@ -463,7 +463,7 @@ export const appSteps = [
 
 /** Projects whose feature rows show phone screens in an iPhone frame instead of a wide picture. */
 export const phoneFeatures: Record<string, string[]> = {
-  'euro-link-shopify': ['', '', '', '/images/projects/shop-m-specs.webp'],
+  'euro-link-shopify': ['', '', '', '', '', '/images/projects/shop-m-specs.webp'],
   'kintab-car-wash': ['/images/projects/kintab-m-services.webp'],
   'field-sales-app': [
     '/images/projects/app-standings.webp',
