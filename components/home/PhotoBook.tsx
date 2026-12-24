@@ -18,16 +18,16 @@ type Page =
 /** The chapters, each opening on a left-hand page. Copy follows the project entries. */
 const chapters = [
   { slug: 'trey-social-media', name: 'TREY', what: 'Social posts', line: 'A coffee roaster’s posts, in its own green and cream.', page: 3 },
-  { slug: 'trey-coffee-menu', name: 'TREY menu', what: 'Print', line: '', page: 5 },
+  { slug: 'trey-coffee-menu', name: 'TREY menu', what: 'Print', line: '', page: 7 },
   {
     slug: 'kumon-social-media',
     name: 'Kumon',
     what: 'Carousels',
     line: 'A plant grows as you swipe, from seedling to full bloom.',
-    page: 7,
+    page: 9,
   },
-  { slug: 'rion-events', name: 'RION', what: 'Carousels', line: 'Booking an event, explained in four steps.', page: 9 },
-  { slug: 'kata-consulting', name: 'KATA', what: 'Posts and print', line: 'Business systems, one simple diagram at a time.', page: 11 },
+  { slug: 'rion-events', name: 'RION', what: 'Carousels', line: 'Booking an event, explained in four steps.', page: 13 },
+  { slug: 'kata-consulting', name: 'KATA', what: 'Posts and print', line: 'Business systems, one simple diagram at a time.', page: 15 },
 ];
 
 /**
@@ -50,6 +50,17 @@ const pages: Page[] = [
   },
   { kind: 'full', print: { file: 'trey-holiday-table', alt: 'TREY post: For the holiday table, whole beans roasted here' } },
   {
+    kind: 'grid',
+    caption: 'More from the feed',
+    prints: [
+      { file: 'trey-give-a-bag', alt: 'TREY post: Give a bag, fresh roast sealed by hand' },
+      { file: 'trey-cards', alt: 'TREY post: Credit cards now accepted' },
+      { file: 'trey-new-year', alt: 'TREY post: Happy New Year' },
+      { file: 'trey-find-us', alt: 'TREY post: Find us' },
+    ],
+  },
+  { kind: 'full', print: { file: 'trey-pasko', alt: 'TREY post: Maligayang Pasko, from all of us at TREY' } },
+  {
     kind: 'mount',
     caption: 'Drinks and food menus, for print',
     print: { file: 'menu-drinks', alt: 'TREY drinks menu, with numbered sections and prices' },
@@ -66,6 +77,17 @@ const pages: Page[] = [
     ],
   },
   { kind: 'full', print: { file: 'kumon-visitors', alt: 'Kumon slide: Visitors, travel, handaan? Keep the habit going' } },
+  {
+    kind: 'grid',
+    caption: 'Holiday habits, the rest of the carousel',
+    prints: [
+      { file: 'kumon-holiday-2', alt: 'Kumon slide: Plan around the day' },
+      { file: 'kumon-holiday-3', alt: 'Kumon slide: Traveling? Ask your Instructor how to keep practice going' },
+      { file: 'kumon-holiday-4', alt: 'Kumon slide: A slower day is okay' },
+      { file: 'kumon-holiday-5', alt: 'Kumon slide: Small steps still count' },
+    ],
+  },
+  { kind: 'full', print: { file: 'kumon-christmas', alt: 'Kumon post: Merry Christmas from Kumon Binang' } },
   {
     kind: 'chapter',
     chapter: 3,
@@ -92,6 +114,28 @@ const pages: Page[] = [
     kind: 'mount',
     caption: 'Company brochure, A4',
     print: { file: 'kata-brochure', alt: 'KATA brochure cover: From insight to execution' },
+  },
+  {
+    kind: 'grid',
+    caption: 'Five lessons, a carousel',
+    square: true,
+    prints: [
+      { file: 'kata-lessons-1', alt: 'KATA slide: 5 lessons for better technology projects' },
+      { file: 'kata-lessons-2', alt: 'KATA slide: Define the problem' },
+      { file: 'kata-lessons-3', alt: 'KATA slide: Involve stakeholders' },
+      { file: 'kata-lessons-4', alt: 'KATA slide: Better foundations, better projects' },
+    ],
+  },
+  {
+    kind: 'grid',
+    caption: 'Posts on testing and teamwork',
+    square: true,
+    prints: [
+      { file: 'kata-journey', alt: 'KATA post: Development is only one part of the journey' },
+      { file: 'kata-people', alt: 'KATA post: The best technology works with people' },
+      { file: 'kata-uat', alt: 'KATA post: Does the system work for its users?' },
+      { file: 'kata-testing', alt: 'KATA slide: Bugs aren’t the only thing testing finds' },
+    ],
   },
   {
     kind: 'grid',
