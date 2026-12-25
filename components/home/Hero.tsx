@@ -9,7 +9,7 @@ type Props = { currentRole?: { role: string; company: string } };
 export function Hero({ currentRole }: Props) {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative overflow-x-clip">
-      <div className="container-wide grid pt-[calc(var(--nav-h)+clamp(64px,8vw,112px))] pb-[clamp(72px,8vw,120px)] lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-x-[clamp(32px,4vw,64px)]">
+      <div className="container-wide grid pt-[calc(var(--nav-h)+clamp(64px,8vw,112px))] pb-[clamp(56px,5vw,72px)] lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-x-[clamp(32px,4vw,64px)]">
         <div>
           <MaskText
             as="h1"
@@ -54,10 +54,14 @@ export function Hero({ currentRole }: Props) {
                   →
                 </span>
               </a>
-              <a href="#ai-video" className="btn btn-ghost group">
-                Watch AI videos
-                <span aria-hidden="true" className="arrow">
-                  →
+              <a href="#why" className="btn btn-ghost group">
+                <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                  <path d="M2.5 1v10l8-5z" />
+                </svg>
+                Why hire me?
+                <span className="font-normal text-muted">
+                  <span aria-hidden="true">0:27</span>
+                  <span className="sr-only">27-second film</span>
                 </span>
               </a>
             </div>

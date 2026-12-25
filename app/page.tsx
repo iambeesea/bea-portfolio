@@ -12,6 +12,7 @@ import { Showreel } from '@/components/home/Showreel';
 import { StudioTeaser } from '@/components/home/StudioTeaser';
 import { Systems } from '@/components/home/Systems';
 import { Websites } from '@/components/home/Websites';
+import { WhyHire } from '@/components/home/WhyHire';
 import { Work } from '@/components/home/Work';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { HashRedirect } from '@/components/site/HashRedirect';
@@ -34,6 +35,7 @@ export default async function HomePage() {
       <SiteNav />
       <main className="page-in">
         <Hero currentRole={current ? { role: current.role, company: current.company } : undefined} />
+        <WhyHire />
         <Numbers
           stats={[
             { value: content.projects.length, label: 'Projects in this portfolio', tone: 'panel' },

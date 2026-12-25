@@ -522,6 +522,25 @@
   }
 }
 
+/* The "why hire me" film grows to full size as it scrolls in. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .why-film {
+      animation: why-film linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes why-film {
+  from {
+    transform: perspective(1600px) rotateX(9deg) scale(0.9);
+  }
+  to {
+    transform: none;
+  }
+}
+
 /* Video player dialog: fades and settles in; the stage scales up from slightly small. */
 .player[open] {
   animation: player-in 420ms var(--ease) both;
