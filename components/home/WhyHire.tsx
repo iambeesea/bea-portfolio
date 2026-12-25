@@ -25,6 +25,7 @@ const chapterAt = (t: number) => CHAPTERS.findLastIndex((c) => t >= c.at - 0.05)
 export function WhyHire() {
   const ref = useRef<HTMLVideoElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
+  const chips = useRef<HTMLDivElement>(null);
   /** Set once someone pauses, so scrolling back doesn't start it again. */
   const held = useRef(false);
   const [live, setLive] = useState(false);
@@ -120,6 +121,16 @@ export function WhyHire() {
     };
   }, [load, play]);
 
+  // On phones the buttons scroll sideways: keep the current one in view.
+  useEffect(() => {
+    const row = chips.current;
+    if (!row || row.scrollWidth <= row.clientWidth) return;
+    const chip = row.children[Math.max(chapter, 0)].getBoundingClientRect();
+    const box = row.getBoundingClientRect();
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    row.scrollTo({ left: row.scrollLeft + chip.left - box.left - (box.width - chip.width) / 2, behavior: smooth ? 'smooth' : 'auto' });
+  }, [chapter]);
+
   const toggle = () => {
     const video = ref.current;
     if (!video) return;
@@ -139,6 +150,7 @@ export function WhyHire() {
             Why hire me?
           </h2>
           <div
+            ref={chips}
             role="group"
             aria-label="Parts of the film"
             className="flex gap-2 max-md:-mx-[var(--gutter)] max-md:w-screen max-md:overflow-x-auto max-md:px-[var(--gutter)] max-md:[scrollbar-width:none]"
@@ -178,7 +190,7 @@ export function WhyHire() {
             </svg>
           </button>
           <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-black/10">
-            <span ref={bar} className="block h-full origin-left scale-x-0 bg-accent" />
+            <span ref={bar} className="block h-full origin-left bg-accent" style={{ transform: 'scaleX(0)' }} />
           </span>
         </div>
       </div>

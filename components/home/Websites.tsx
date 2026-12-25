@@ -43,7 +43,7 @@ export function Websites({ projects }: { projects: Project[] }) {
       </div>
 
       <div
-        className="rail mt-[clamp(40px,6vw,72px)] snap-x snap-mandatory overflow-x-auto pb-6 [scrollbar-width:thin]"
+        className="rail mt-[clamp(40px,6vw,72px)] snap-x snap-mandatory overflow-x-auto overflow-y-hidden pb-6 [scrollbar-width:thin]"
         role="region"
         aria-label="Client websites, scroll sideways"
         tabIndex={0}

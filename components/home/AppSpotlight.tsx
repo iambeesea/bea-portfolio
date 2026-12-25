@@ -84,7 +84,7 @@ export function AppSpotlight() {
         </div>
 
         {/* Phones and tablets: a row of iPhones to swipe. */}
-        <ul className="rail -mx-[var(--gutter)] mt-12 flex snap-x snap-mandatory list-none gap-6 overflow-x-auto px-[var(--gutter)] pb-6 lg:hidden">
+        <ul className="rail -mx-[var(--gutter)] mt-12 flex snap-x snap-mandatory list-none gap-6 overflow-x-auto overflow-y-hidden px-[var(--gutter)] pb-6 lg:hidden">
           {appSteps.map((s, i) => (
             <li
               key={s.title}
